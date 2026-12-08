@@ -48,6 +48,10 @@ docs/SPEC.md          design and implementation spec
 - **Liquid photos:** any `<img data-liquid>` is redrawn in WebGL. `data-caustic` sets the strength of the underwater light (default 0.16, same as the hero).
 - Everything interactive switches off with `prefers-reduced-motion`; without WebGL the plain photos show.
 
+## Updating
+
+Script and stylesheet links in `index.html` carry `?v=<timestamp>`. Bump it when you change a JS or CSS file so visitors don't get a cached copy (GitHub Pages caches for about 10 minutes).
+
 ## Palette
 
 Only the logo's blue and white: `--blue #14287e`, `--blue-deep #0b1748`, `--blue-tint #5a6bbd`, `--blue-mist #eef0f9`, `--white`.
