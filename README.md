@@ -27,7 +27,7 @@ js/nav.js             header links (italic-serif hover), round menu button, side
 js/scroll.js          smooth scrolling (Lenis) and content blocks that bend with scroll speed
 js/vendor/            Lenis 1.1.20 (MIT, see LICENSE-lenis)
 js/liquid.js          WebGL photos that bend, ripple and catch underwater light
-js/express-wash.js    the entrance's water (no logo) washes over when you click or scroll to La Cajita Express
+js/express-wash.js    the entrance's wave (no logo) breaks over the screen when you click or scroll to La Cajita Express
 js/main.js            open/closed badge (El Salvador time) and the menu tabs
 img/                  source photos and logo.svg (traced from the official logo)
 img/webp/             optimized WebP exports used by the page

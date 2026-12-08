@@ -15,7 +15,7 @@
 (() => {
   const root = document.documentElement;
 
-  function play({ word: label = 'La Cajita Kitchen', waterOnly = false, ocean = false, onCovered, onLeave, onDone, globalSkip = false } = {}) {
+  function play({ word: label = 'La Cajita Kitchen', waterOnly = false, ocean = false, oceanOverlay = false, logo: showLogo = true, onCovered, onLeave, onDone, globalSkip = false } = {}) {
     const canvas = document.createElement('canvas');
     const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
     if (!gl) return false;
@@ -159,8 +159,22 @@
     wrap.className = 'intro';
     wrap.setAttribute('aria-hidden', 'true');
     wrap.append(canvas);
+    document.body.append(wrap);
+
+    // a sea of its own, full screen, for moments away from the hero (La Cajita Express)
+    let seaHost = null;
+    let sea = null;
+    if (oceanOverlay && window.LCOceanMake) {
+      seaHost = document.createElement('div');
+      seaHost.className = 'intro-sea';
+      wrap.prepend(seaHost);
+      sea = window.LCOceanMake(seaHost, { overlay: true });
+      if (!sea) { seaHost.remove(); seaHost = null; }
+    }
+    if (oceanOverlay && !sea) { waterOnly = true; gl.uniform1f(U.u_waterOnly, 1); }   // no WebGL ocean: the painted water instead
+    const seaApi = sea || (ocean ? window.LCOcean : null);
     const over = make('svg', { class: 'intro-logo', viewBox: `0 0 ${W} ${H}` });
-    if (!waterOnly) wrap.append(over);
+    if (!waterOnly && showLogo) wrap.append(over);
     const size = clamp(Math.min(W, H) * 0.34, 150, 270);
     const logoG = make('g', {}, over);
     const logo = make('svg', { x: (W - size) / 2, y: H / 2 - size * 0.66, width: size, height: size, viewBox: '14 22 334 334', overflow: 'visible' }, logoG);
@@ -183,10 +197,12 @@
     // ---------- timeline (seconds): rush, white, logo, backwash ----------
     const T = waterOnly
       ? { rush: 0.7, whiteFrom: 99, whiteTo: 0.72, logo: 99, back: 0.82, end: 1.5 }   // just the water: in and back out
-      : ocean
+      : seaApi && !showLogo
+        ? { swell: 1.0, rush: 0, whiteFrom: 0, whiteTo: 1.0, logo: 99, back: 1.12, end: 1.8 }   // the wave breaks, then washes back
+      : seaApi
         ? { swell: 1.05, rush: 0, whiteFrom: 0, whiteTo: 1.05, logo: 1.1, back: 1.8, end: 2.45 } // hero sea breaks, then white
         : { rush: 0.75, whiteFrom: 0.5, whiteTo: 0.95, logo: 0.85, back: 1.65, end: 2.3 };
-    if (ocean) canvas.style.visibility = 'hidden';
+    if (seaApi) canvas.style.visibility = 'hidden';
     let start = 0;
     let logoOn = false;
     let covered = false;
@@ -196,15 +212,18 @@
       if (!start) start = now;
       const t = (now - start) / 1000;
 
-      if (ocean) {
-        // the hero's own sea brings the wave; the white page takes over once its foam fills the screen
+      if (seaApi) {
+        // the sea brings the wave; the white page takes over once its foam fills the screen
         const sw = clamp(t / T.swell);
-        window.LCOcean.setSwell(t < T.swell ? sw * sw * (3 - 2 * sw) : 0);
-        if (t >= T.swell && canvas.style.visibility === 'hidden') canvas.style.visibility = '';
+        seaApi.setSwell(t < T.swell ? sw * sw * (3 - 2 * sw) : 0);
+        if (t >= T.swell && canvas.style.visibility === 'hidden') {
+          canvas.style.visibility = '';
+          if (sea) { sea.destroy(); seaHost.remove(); }
+        }
       }
       gl.uniform1f(U.u_time, t * 1.6 + 3.0);
-      gl.uniform1f(U.u_front, ocean ? 1 : easeOut(clamp(t / T.rush)));
-      gl.uniform1f(U.u_white, waterOnly ? 0 : ocean ? 1 : easeInOut(clamp((t - T.whiteFrom) / (T.whiteTo - T.whiteFrom))));
+      gl.uniform1f(U.u_front, seaApi ? 1 : easeOut(clamp(t / T.rush)));
+      gl.uniform1f(U.u_white, waterOnly ? 0 : seaApi ? 1 : easeInOut(clamp((t - T.whiteFrom) / (T.whiteTo - T.whiteFrom))));
       const back = easeInOut(clamp((t - T.back) / (T.end - T.back)));
       gl.uniform1f(U.u_back, back);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -228,7 +247,6 @@
       addEventListener('wheel', skip, { once: true, passive: true });
     }
 
-    document.body.append(wrap);
     requestAnimationFrame(frame);
     return true;
   }

@@ -1,7 +1,7 @@
 // La Cajita Express · arrival
-// Clicking a link to #express, or scrolling down into the section, plays the entrance's water:
-// the wash rushes up over the screen, the page settles on the section under it, and the
-// water washes back out to show the section.
+// Clicking a link to #express, or scrolling down into the section, plays the entrance's wave:
+// the open sea fills the screen, a big wave rolls in and breaks, the page settles on the
+// section under the foam, and the water washes back out to show the section (no logo).
 
 (() => {
   const target = document.getElementById('express');
@@ -26,7 +26,8 @@
     armed = false;
     root.classList.add('washing');
     const ok = window.LCWash.play({
-      waterOnly: true,
+      oceanOverlay: true,
+      logo: false,
       onCovered: settle,
       onLeave: () => root.classList.remove('washing'),
       onDone: () => {
