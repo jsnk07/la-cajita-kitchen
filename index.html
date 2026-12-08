@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/webp/hero-ola-surfers-1120.webp" imagesrcset="img/webp/hero-ola-surfers-640.webp 640w, img/webp/hero-ola-surfers-1120.webp 1120w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=202612081539">
+  <link rel="stylesheet" href="css/styles.css?v=202612081542">
   <script>
     // Play the wave intro on every page load (skippable).
     (function () {
@@ -32,15 +32,15 @@
       } catch (e) {}
     })();
   </script>
-  <script src="js/vendor/lenis.min.js?v=202612081539" defer></script>
-  <script src="js/ocean.js?v=202612081539" defer></script>
-  <script src="js/intro.js?v=202612081539" defer></script>
-  <script src="js/water.js?v=202612081539" defer></script>
-  <script src="js/nav.js?v=202612081539" defer></script>
-  <script src="js/liquid.js?v=202612081539" defer></script>
-  <script src="js/express-wash.js?v=202612081539" defer></script>
-  <script src="js/scroll.js?v=202612081539" defer></script>
-  <script src="js/main.js?v=202612081539" defer></script>
+  <script src="js/vendor/lenis.min.js?v=202612081542" defer></script>
+  <script src="js/ocean.js?v=202612081542" defer></script>
+  <script src="js/intro.js?v=202612081542" defer></script>
+  <script src="js/water.js?v=202612081542" defer></script>
+  <script src="js/nav.js?v=202612081542" defer></script>
+  <script src="js/liquid.js?v=202612081542" defer></script>
+  <script src="js/express-wash.js?v=202612081542" defer></script>
+  <script src="js/scroll.js?v=202612081542" defer></script>
+  <script src="js/main.js?v=202612081542" defer></script>
 </head>
 <body>
 <a class="skip" href="#story">Skip to content</a>
@@ -182,10 +182,10 @@
       </div>
     </section>
 
-    <!-- Cocomax -->
+    <!-- Cocomax: Max behind the bar, full height -->
     <section class="coco" id="cocomax" data-nav-theme="light">
       <div class="wrap coco-grid">
-        <figure class="coco-photo rv" data-bend>
+        <figure class="coco-photo rv">
           <div class="stand" data-tilt>
             <img loading="lazy" decoding="async" src="img/max-cocomax.png" width="521" height="527" alt="Max adding the straw to a Cocomax at the bar">
           </div>
@@ -193,7 +193,11 @@
         <div class="coco-info rv" data-bend>
           <p class="eyebrow">At the bar</p>
           <h2>Cocomax</h2>
-          <p class="coco-lead">Double espresso, coconut water, coconut flesh.</p>
+          <ol class="coco-mix" aria-label="What goes in it">
+            <li><span>01</span>Double espresso</li>
+            <li><span>02</span>Coconut water</li>
+            <li><span>03</span>Coconut flesh</li>
+          </ol>
           <p class="coco-price">Ask for it by name at the bar.</p>
         </div>
       </div>

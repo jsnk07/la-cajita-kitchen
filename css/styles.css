@@ -307,34 +307,40 @@ canvas.ocean { position: absolute; inset: 0; width: 100%; height: 100%; display:
 @keyframes inA { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes inB { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-/* ---------- Cocomax ---------- */
-.coco { padding: clamp(80px, 10vw, 140px) 0; }
-.coco-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
-.coco-photo { max-width: 400px; }
-.coco-photo { perspective: 1000px; }
-/* Max stands on his own: no frame, nothing cropped. He tilts toward the cursor and floats over his shadow. */
+/* ---------- Cocomax: a full-height feature, Max behind a frosted bar counter ---------- */
+.coco { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: clamp(110px, 12vh, 160px) 0 0; overflow: clip; }
+.coco-grid { width: 100%; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
+.coco-photo { position: relative; perspective: 1000px; margin: 0; }
+/* the counter: a glass slab across the whole screen that Max stands behind */
+.coco-photo::after {
+  content: ""; position: absolute; z-index: 2; left: -100vw; right: -100vw; bottom: 0; height: clamp(70px, 11vh, 120px);
+  background: linear-gradient(to bottom, rgb(255 255 255 / .62), rgb(255 255 255 / .82));
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  border-top: 1px solid rgb(255 255 255 / .95);
+  box-shadow: 0 -1px 0 rgb(var(--blue-rgb) / .1), 0 -24px 40px -28px rgb(var(--deep-rgb) / .35);
+}
 .stand {
   --rx: 0deg; --ry: 0deg;
-  position: relative; padding-bottom: 6%;
-  transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d;
-  transition: transform .5s var(--ease);
+  position: relative; z-index: 3; display: flex; justify-content: center;
+  padding-bottom: clamp(70px, 11vh, 120px);            /* Max and the cup rest on the counter's top edge */
+  transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; transform-origin: 50% 100%;
+  transition: transform .6s var(--ease);
 }
 .stand img {
-  position: relative; z-index: 1; width: 100%; height: auto;
-  transform: translateZ(50px);
-  filter: drop-shadow(0 2px 2px rgb(var(--deep-rgb) / .25)) drop-shadow(0 26px 30px rgb(var(--deep-rgb) / .28));
-  animation: float 5.5s ease-in-out infinite alternate;
+  display: block; height: clamp(380px, 76vh, 800px); width: auto; max-width: 100%; object-fit: contain; object-position: 50% 100%;
+  transform: translateZ(40px);
+  filter: drop-shadow(0 2px 2px rgb(var(--deep-rgb) / .2)) drop-shadow(0 30px 40px rgb(var(--deep-rgb) / .25));
 }
-.stand::after {
-  content: ""; position: absolute; left: 12%; right: 12%; bottom: 0; height: 9%;
-  border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--deep-rgb) / .32), transparent);
-  filter: blur(4px); animation: floatShadow 5.5s ease-in-out infinite alternate;
+.coco-info { position: relative; z-index: 3; align-self: center; padding-bottom: clamp(70px, 11vh, 120px); }
+.coco h2 { font-size: clamp(64px, 8vw, 132px); line-height: .92; }
+.coco-info .eyebrow { margin-bottom: 18px; }
+.coco-mix { list-style: none; padding: 0; margin: 30px 0 0; border-top: 1px solid var(--line); }
+.coco-mix li {
+  display: flex; align-items: baseline; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line);
+  font-family: var(--display); font-size: clamp(26px, 2.6vw, 40px); line-height: 1.1;
 }
-@keyframes float { from { translate: 0 0; } to { translate: 0 -12px; } }
-@keyframes floatShadow { from { transform: scale(1); opacity: 1; } to { transform: scale(.88); opacity: .7; } }
-.coco-info .eyebrow { margin-bottom: 14px; }
-.coco-lead { margin-top: 18px; font-family: var(--display); font-size: clamp(24px, 2.4vw, 32px); line-height: 1.25; max-width: 24ch; }
-.coco-price { display: inline-block; margin-top: 26px; padding: 10px 18px; border-radius: 999px; background: rgb(var(--blue-rgb) / .07); font-weight: 500; }
+.coco-mix span { font-family: var(--body); font-size: 13px; font-weight: 600; letter-spacing: .1em; color: var(--ink-soft); }
+.coco-price { display: inline-block; margin-top: 28px; padding: 12px 20px; border-radius: 999px; background: rgb(var(--blue-rgb) / .07); font-weight: 500; }
 
 /* ---------- La Cajita Express ---------- */
 .express { padding: clamp(40px, 6vw, 100px) 0 clamp(80px, 10vw, 140px); }
@@ -414,12 +420,15 @@ html.washing { overflow: hidden; }
   .tab { flex: 1 1 auto; min-width: 0; padding: 0 6px; font-size: 14px; }
   .card { padding: 22px 10px 0; }
 
-  /* photo stays on the left of the info, small, so the section stays short */
-  .coco-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; }
-  .coco h2 { font-size: 40px; }
-  .coco-info .eyebrow { margin-bottom: 8px; font-size: 11px; }
-  .coco-lead { margin-top: 10px; font-size: 19px; }
-  .coco-price { margin-top: 14px; padding: 8px 12px; font-size: 13px; border-radius: 14px; }
+  .coco { min-height: 0; padding-top: 90px; }
+  .coco-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .coco-info { order: -1; padding-bottom: 28px; }
+  .coco h2 { font-size: 64px; }
+  .coco-mix li { font-size: 26px; padding: 11px 0; }
+  .stand img { height: auto; width: 100%; }
+  .coco-photo::after, .stand { --counter: 64px; }
+  .coco-photo::after { height: 64px; }
+  .stand { padding-bottom: 64px; }
 
   .express-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 
