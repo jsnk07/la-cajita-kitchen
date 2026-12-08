@@ -145,11 +145,10 @@
 
   function draw(it, t) {
     const { img, canvas, gl, u } = it;
-    const parent = canvas.offsetParent || img.parentElement;
-    const pr = parent.getBoundingClientRect();
+    // position in the photo's own layout box, so it stays put when its section bends in 3D
     const r = img.getBoundingClientRect();
-    const w = Math.max(1, Math.round(r.width));
-    const h = Math.max(1, Math.round(r.height));
+    const w = Math.max(1, img.offsetWidth);
+    const h = Math.max(1, img.offsetHeight);
 
     // cursor
     let target = 0;
@@ -161,10 +160,11 @@
     it.hover += (target - it.hover) * 0.06;
 
     const cs = canvas.style;
-    cs.left = `${r.left - pr.left}px`;
-    cs.top = `${r.top - pr.top}px`;
+    cs.left = `${img.offsetLeft}px`;
+    cs.top = `${img.offsetTop}px`;
     cs.width = `${w}px`;
     cs.height = `${h}px`;
+    cs.scale = getComputedStyle(img).scale;
     if (img.closest('.hero')) cs.filter = getComputedStyle(img).filter;
     const bw = Math.round(w * DPR);
     const bh = Math.round(h * DPR);

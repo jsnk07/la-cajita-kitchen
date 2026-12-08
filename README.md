@@ -21,8 +21,11 @@ python3 -m http.server 8000
 index.html            page markup
 css/styles.css        tokens, sections, scroll-driven animation
 js/intro.js           entrance (about 2.3 s): a painted swash rushes up, foam fills the screen white, the logo draws in, the water washes back
-js/water.js           faint caustic light moving across the whole page
-js/water-nav.js       liquid-glass nav with a flowing water drop, numbered tide menu
+js/ocean.js           the hero: a live open ocean with sky, clouds and a camera that follows the cursor
+js/water.js           faint caustic light moving across the whole page, rippling under the cursor
+js/nav.js             header links (italic-serif hover), round menu button, side panel with a water edge
+js/scroll.js          smooth scrolling (Lenis) and content blocks that bend with scroll speed
+js/vendor/            Lenis 1.1.20 (MIT, see LICENSE-lenis)
 js/liquid.js          WebGL photos that bend, ripple and catch underwater light
 js/express-wash.js    the entrance's water (no logo) washes over when you click or scroll to La Cajita Express
 js/main.js            open/closed badge (El Salvador time) and the menu tabs

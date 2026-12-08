@@ -13,6 +13,7 @@
   let armed = true; // plays once each time you scroll down into the section
 
   function settle() {
+    if (window.lenis) { window.lenis.scrollTo(target, { offset: -12, immediate: true, force: true }); return; }
     const prev = root.style.scrollBehavior;
     root.style.scrollBehavior = 'auto';
     scrollTo(0, target.getBoundingClientRect().top + scrollY - 12);
@@ -48,7 +49,7 @@
     const a = e.target.closest('a[href="#express"]');
     if (!a || reduce.matches || e.metaKey || e.ctrlKey) return;
     e.preventDefault();
-    setTimeout(() => { if (!wash({ fromLink: true })) settle(); }, a.closest('.wmenu') ? 350 : 0);
+    setTimeout(() => { if (!wash({ fromLink: true })) settle(); }, a.closest('.panel') ? 380 : 0);
   });
 
   // scrolling down into the section
