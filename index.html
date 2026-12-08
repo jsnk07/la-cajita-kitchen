@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La Cajita Kitchen · El Zonte, El Salvador</title>
   <meta name="description" content="Crepes, smash burgers and the Cocomax, on the sand at El Zonte. A French family kitchen under a palm roof. Open Tuesday to Sunday, 11am to 9pm.">
-  <meta name="theme-color" content="#15264d">
-  <link rel="icon" href="img/logo-animado.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#14287e">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="La Cajita Kitchen · El Zonte">
@@ -20,14 +20,64 @@
   <link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/webp/hero-ola-surfers-1120.webp" imagesrcset="img/webp/hero-ola-surfers-640.webp 640w, img/webp/hero-ola-surfers-1120.webp 1120w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Play the wave intro once per session (or whenever the URL has ?intro).
+    (function () {
+      var r = document.documentElement;
+      try {
+        var force = /[?&]intro\b/.test(location.search);
+        if ((force || !sessionStorage.getItem('lck-intro')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          r.classList.add('intro-running');
+          setTimeout(function () { if (!r.classList.contains('intro-mounted')) r.classList.remove('intro-running'); }, 4000);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="js/intro.js" defer></script>
+  <script src="js/water-nav.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#story">Skip to content</a>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="6"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"/></filter>
+</svg>
+
+<nav class="wnav" aria-label="Sections" data-theme="dark">
+  <div class="wnav-glass">
+    <div class="wnav-drops" aria-hidden="true"><span class="wnav-drop tail"></span><span class="wnav-drop lead"></span></div>
+    <div class="wnav-links">
+      <a href="#menu">Menu</a>
+      <a href="#cocomax">Cocomax</a>
+      <a href="#find">Find us</a>
+    </div>
+    <button class="wnav-toggle" type="button" aria-expanded="false" aria-controls="wmenu">
+      <svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 3c2.5-2.5 5-2.5 7 0s4.5 2.5 6.5 0 5-2.5 6.5 0M1 11c2.5-2.5 5-2.5 7 0s4.5 2.5 6.5 0 5-2.5 6.5 0"/></svg>
+      <span>Menu</span>
+    </button>
+  </div>
+</nav>
+
+<div class="wmenu on-dark" id="wmenu">
+  <div class="wmenu-water">
+    <svg class="wmenu-crest" viewBox="0 0 2400 70" preserveAspectRatio="none" aria-hidden="true">
+      <path class="c2" d="M0 34Q150 4 300 34T600 34T900 34T1200 34T1500 34T1800 34T2100 34T2400 34V70H0Z"/>
+      <path class="c1" d="M0 40Q150 12 300 40T600 40T900 40T1200 40T1500 40T1800 40T2100 40T2400 40V70H0Z"/>
+    </svg>
+    <nav aria-label="Sections, mobile">
+      <a href="#menu">The menu</a>
+      <a href="#cocomax">Cocomax</a>
+      <a href="#find">Find us</a>
+    </nav>
+    <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cajita+Kitchen+El+Zonte" target="_blank" rel="noopener">Get directions</a>
+    <p class="wmenu-foot">Tuesday to Sunday, 11am to 9pm. Playa El Zonte.</p>
+  </div>
+</div>
+
 <div id="top">
   <!-- 3.1 Hero -->
-  <header class="hero">
+  <header class="hero on-dark" data-nav-theme="dark">
     <img
       src="img/webp/hero-ola-surfers-1120.webp"
       srcset="img/webp/hero-ola-surfers-640.webp 640w, img/webp/hero-ola-surfers-1120.webp 1120w"
@@ -35,25 +85,7 @@
       alt="Surfers on a clean wave at El Zonte, seen from the restaurant">
 
     <div class="bar">
-      <a href="#top" aria-label="La Cajita Kitchen, back to top">
-        <svg class="lg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <circle cx="100" cy="100" r="96"/>
-          <circle class="lg-sunfill" cx="140" cy="92" r="17"/>
-          <circle cx="140" cy="92" r="17"/>
-          <g class="lg-palm"><path d="M88 140 C86 118 90 92 96 70"/><path d="M96 70 C84 60 70 62 62 74"/><path d="M96 70 C86 52 72 48 62 54"/><path d="M96 70 C96 58 92 48 84 42"/><path d="M96 70 C98 54 110 46 122 50"/><path d="M96 70 C108 62 122 64 128 76"/></g>
-          <path d="M100 100 h38 v28 h-38 z"/><path d="M100 109 h38 M100 119 h38 M104 128 v12 M119 128 v12 M134 128 v12"/>
-          <path d="M68 139 C64 128 58 124 52 123 M68 139 C68 127 70 120 74 116 M68 139 C72 131 77 128 82 128"/>
-          <path d="M46 142 C72 135 132 135 158 142"/>
-          <path class="lg-w1" d="M36 154 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t8 -3"/>
-          <path class="lg-w2" d="M50 166 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
-          <path class="lg-w3" d="M72 178 q10 -8 20 0 t20 0 t16 -2"/>
-        </svg>
-      </a>
-      <nav aria-label="Sections">
-        <a class="hide" href="#menu">Menu</a>
-        <a class="hide" href="#cocomax">Cocomax</a>
-        <a href="#find">Find us</a>
-      </nav>
+      <a href="#top" aria-label="La Cajita Kitchen, back to top"><svg class="logo" viewBox="14 22 334 334" aria-hidden="true" focusable="false"><use href="img/logo.svg#mark"/></svg></a>
     </div>
 
     <div class="hero-t">
@@ -61,7 +93,7 @@
         <h1><span class="ln"><span>Come in</span></span> <span class="ln"><span>from the water</span></span></h1>
         <p class="sub fx fx2">Crepes, smash burgers and the Cocomax, on the sand at El Zonte.</p>
         <div class="acts fx fx3">
-          <a class="btn btn-navy" href="#find">Get directions</a>
+          <a class="btn btn-light" href="#find">Get directions</a>
           <a class="lnk" href="#menu">Pick a board, pick lunch</a>
         </div>
       </div>
@@ -71,7 +103,7 @@
     <a class="cue" href="#story">Scroll</a>
   </header>
 
-  <main class="page">
+  <main class="page" data-nav-theme="light">
     <div class="in">
       <!-- 3.2 Story -->
       <section class="story" id="story" aria-label="Our story">
@@ -132,7 +164,7 @@
     </div>
 
     <!-- 3.4 Cocomax -->
-    <section class="coco" id="cocomax">
+    <section class="coco on-dark" id="cocomax" data-nav-theme="dark">
       <div class="dome"><div class="disc rise"></div></div>
       <h2 aria-label="Cocomax"><span class="l" aria-hidden="true">C</span><span class="l l1" aria-hidden="true">o</span><span class="l l2" aria-hidden="true">c</span><span class="l l3" aria-hidden="true">o</span><span class="l l4" aria-hidden="true">m</span><span class="l l5" aria-hidden="true">a</span><span class="l l6" aria-hidden="true">x</span></h2>
       <img class="cut up" loading="lazy" decoding="async" src="img/webp/cocomax-recorte-521.webp" width="521" height="610" alt="A Cocomax being poured at the bar">
@@ -143,7 +175,7 @@
   </main>
 
   <!-- 3.5 Footer -->
-  <footer class="last" id="find">
+  <footer class="last on-dark" id="find" data-nav-theme="dark">
     <img class="pxa" loading="lazy" decoding="async"
       src="img/webp/footer-terraza-atardecer-1600.webp"
       srcset="img/webp/footer-terraza-atardecer-800.webp 800w, img/webp/footer-terraza-atardecer-1600.webp 1600w"
@@ -157,22 +189,11 @@
         <div><dt>Sunset happy hour</dt><dd>5 to 6pm</dd></div>
       </dl>
       <div class="acts">
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cajita+Kitchen+El+Zonte" target="_blank" rel="noopener">Open in Maps</a>
+        <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cajita+Kitchen+El+Zonte" target="_blank" rel="noopener">Open in Maps</a>
         <a class="lnk" href="https://x.com/LaCajitaKitchen" target="_blank" rel="noopener">@LaCajitaKitchen on X</a>
       </div>
       <p class="note">Family owned, French inspired, and open to all company. In December 2025 the press reported La Cajita as the first restaurant in El Salvador to hold bitcoin on its balance sheet.</p>
-      <svg class="lg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="La Cajita Kitchen">
-        <circle cx="100" cy="100" r="96"/>
-        <circle class="lg-sunfill" cx="140" cy="92" r="17"/>
-        <circle cx="140" cy="92" r="17"/>
-        <g class="lg-palm"><path d="M88 140 C86 118 90 92 96 70"/><path d="M96 70 C84 60 70 62 62 74"/><path d="M96 70 C86 52 72 48 62 54"/><path d="M96 70 C96 58 92 48 84 42"/><path d="M96 70 C98 54 110 46 122 50"/><path d="M96 70 C108 62 122 64 128 76"/></g>
-        <path d="M100 100 h38 v28 h-38 z"/><path d="M100 109 h38 M100 119 h38 M104 128 v12 M119 128 v12 M134 128 v12"/>
-        <path d="M68 139 C64 128 58 124 52 123 M68 139 C68 127 70 120 74 116 M68 139 C72 131 77 128 82 128"/>
-        <path d="M46 142 C72 135 132 135 158 142"/>
-        <path class="lg-w1" d="M36 154 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t8 -3"/>
-        <path class="lg-w2" d="M50 166 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0"/>
-        <path class="lg-w3" d="M72 178 q10 -8 20 0 t20 0 t16 -2"/>
-      </svg>
+      <svg class="logo" viewBox="14 22 334 334" role="img" aria-label="La Cajita Kitchen"><use href="img/logo.svg#mark"/></svg>
       <p>La Cajita Kitchen, El Salvador. Closed Mondays.</p>
     </div>
   </footer>
