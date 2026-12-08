@@ -35,6 +35,8 @@
   </script>
   <script src="js/intro.js" defer></script>
   <script src="js/water-nav.js" defer></script>
+  <script src="js/liquid.js" defer></script>
+  <script src="js/bubbles.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -66,9 +68,9 @@
       <path class="c1" d="M0 40Q150 12 300 40T600 40T900 40T1200 40T1500 40T1800 40T2100 40T2400 40V70H0Z"/>
     </svg>
     <nav aria-label="Sections, mobile">
-      <a href="#menu">The menu</a>
-      <a href="#cocomax">Cocomax</a>
-      <a href="#find">Find us</a>
+      <a href="#menu"><sup>01</sup><span>The menu</span></a>
+      <a href="#cocomax"><sup>02</sup><span>Cocomax</span></a>
+      <a href="#find"><sup>03</sup><span>Find us</span></a>
     </nav>
     <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cajita+Kitchen+El+Zonte" target="_blank" rel="noopener">Get directions</a>
     <p class="wmenu-foot">Tuesday to Sunday, 11am to 9pm. Playa El Zonte.</p>
@@ -81,7 +83,7 @@
     <img
       src="img/webp/hero-ola-surfers-1120.webp"
       srcset="img/webp/hero-ola-surfers-640.webp 640w, img/webp/hero-ola-surfers-1120.webp 1120w"
-      sizes="100vw" width="1120" height="1090" fetchpriority="high"
+      sizes="100vw" width="1120" height="1090" fetchpriority="high" data-liquid data-caustic="0.2"
       alt="Surfers on a clean wave at El Zonte, seen from the restaurant">
 
     <div class="bar">
@@ -114,6 +116,7 @@
         <div class="mosaic">
           <figure class="tile t-a unfold">
             <img class="pxa" loading="lazy" decoding="async"
+              data-liquid
               src="img/webp/story-terraza-techo-palma-952.webp"
               srcset="img/webp/story-terraza-techo-palma-640.webp 640w, img/webp/story-terraza-techo-palma-952.webp 952w"
               sizes="(max-width: 45rem) 100vw, 66vw" width="952" height="1269"
@@ -122,6 +125,7 @@
           </figure>
           <figure class="tile t-b unfold">
             <img class="pxa" loading="lazy" decoding="async"
+              data-liquid
               src="img/webp/story-sunset-palmeras-1000.webp"
               srcset="img/webp/story-sunset-palmeras-640.webp 640w, img/webp/story-sunset-palmeras-1000.webp 1000w"
               sizes="(max-width: 45rem) 50vw, 33vw" width="1000" height="1333"
@@ -130,6 +134,7 @@
           </figure>
           <figure class="tile t-c unfold">
             <img class="pxa" loading="lazy" decoding="async"
+              data-liquid
               src="img/webp/story-brindis-cocomax-1600.webp"
               srcset="img/webp/story-brindis-cocomax-800.webp 800w, img/webp/story-brindis-cocomax-1600.webp 1600w"
               sizes="(max-width: 45rem) 50vw, 33vw" width="1600" height="900"
@@ -177,7 +182,8 @@
   <!-- 3.5 Footer -->
   <footer class="last on-dark" id="find" data-nav-theme="dark">
     <img class="pxa" loading="lazy" decoding="async"
-      src="img/webp/footer-terraza-atardecer-1600.webp"
+      data-liquid
+              src="img/webp/footer-terraza-atardecer-1600.webp"
       srcset="img/webp/footer-terraza-atardecer-800.webp 800w, img/webp/footer-terraza-atardecer-1600.webp 1600w"
       sizes="100vw" width="1600" height="1200"
       alt="The terrace under the palm roof at dusk, string lights on and the sea behind">

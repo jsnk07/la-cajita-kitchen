@@ -130,7 +130,7 @@ h2 { font-size: clamp(46px, 6.4vw, 100px); }
 }
 .wnav a:hover { color: inherit; }
 .wnav a.is-on { color: var(--drop-ink); }
-.wnav-toggle { display: none; }
+.wnav-toggle { margin-left: 4px; background: var(--drop); color: var(--drop-ink); transition: background-color .6s, color .6s; }
 .wnav-toggle svg { width: 22px; height: 14px; }
 .rip {
   position: absolute; z-index: 1; width: 14px; height: 14px; margin: -7px 0 0 -7px;
@@ -141,11 +141,12 @@ h2 { font-size: clamp(46px, 6.4vw, 100px); }
 @keyframes rip { from { transform: scale(0); opacity: .75; } to { transform: scale(10); opacity: 0; } }
 
 /* Mobile: full-screen water menu that rises like a tide */
-.wmenu { position: fixed; inset: 0; z-index: 40; visibility: hidden; pointer-events: none; transition: visibility 0s .9s; }
-.wmenu.open { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.wmenu { position: fixed; inset: 0; z-index: 40; visibility: hidden; pointer-events: none; background: rgb(var(--deep-rgb) / 0); transition: visibility 0s .9s, background-color .6s; }
+.wmenu.open { visibility: visible; pointer-events: auto; background: rgb(var(--deep-rgb) / .35); transition-delay: 0s; }
 .wmenu-water {
-  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
-  padding: 120px 28px 48px; color: var(--white);
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(640px, 52vw);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px 72px 56px; color: var(--white);
   background: linear-gradient(to bottom, var(--blue), var(--blue-deep));
   transform: translateY(calc(100% + 90px));
   transition: transform .9s cubic-bezier(.7, 0, .2, 1);
@@ -159,7 +160,8 @@ h2 { font-size: clamp(46px, 6.4vw, 100px); }
 @keyframes crest { to { transform: translateX(-50%); } }
 .wmenu nav { display: flex; flex-direction: column; gap: 6px; }
 .wmenu nav a {
-  font-family: var(--display); font-size: clamp(44px, 13vw, 64px); line-height: 1.1; text-decoration: none;
+  display: flex; align-items: flex-start; gap: 14px;
+  font-family: var(--display); font-size: clamp(48px, 7vw, 108px); line-height: 1.04; text-decoration: none;
   opacity: 0; transform: translateY(36px);
   transition: opacity .5s, transform .7s cubic-bezier(.2, .8, .2, 1);
 }
@@ -168,11 +170,25 @@ h2 { font-size: clamp(46px, 6.4vw, 100px); }
 .wmenu.open nav a:nth-child(2) { transition-delay: .53s; }
 .wmenu.open nav a:nth-child(3) { transition-delay: .61s; }
 .wmenu nav a:hover { color: var(--white); }
+.wmenu nav a sup { font-family: var(--body); font-size: 15px; line-height: 2.2; opacity: .6; }
+.wmenu nav a span { position: relative; }
+.wmenu nav a span::after { content: ""; position: absolute; left: 0; right: 0; bottom: .08em; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.wmenu nav a:hover span::after { transform: scaleX(1); transform-origin: left; }
 .wmenu-foot { margin-top: 40px; opacity: 0; transition: opacity .5s; font-size: 16px; }
 .wmenu.open .wmenu-foot { opacity: .8; transition-delay: .7s; }
 .wmenu .btn { margin-top: 28px; align-self: flex-start; opacity: 0; transition: opacity .5s, transform .4s cubic-bezier(.3, 1.7, .5, 1); }
 .wmenu.open .btn { opacity: 1; transition-delay: .66s, 0s; }
 html.menu-open { overflow: hidden; }
+
+/* ---------- Liquid photos + bubbles ---------- */
+canvas.liquid { position: absolute; display: block; pointer-events: none; }
+.tile canvas.liquid {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 50%, transparent 94%), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 50%, transparent 94%), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.bubbles { position: fixed; inset: 0; z-index: 45; pointer-events: none; }
 
 /* ---------- Intro: the wave ---------- */
 html.intro-running { overflow: hidden; }
@@ -438,7 +454,8 @@ html.intro-running .hero *, html.intro-running .hero > img, html.intro-running .
   :root { --gutter: 22px; }
   .wnav { top: 18px; right: 22px; }
   .wnav-links { display: none; }
-  .wnav-toggle { display: inline-flex; padding: 0 18px; }
+  .wnav-toggle { margin-left: 0; padding: 0 18px; }
+  .wmenu-water { width: auto; left: 0; padding: 120px 28px 48px; }
   .bar { padding: 14px 22px; }
   .bar .logo { width: 64px; height: 64px; }
   .now { font-size: 15px; padding: 9px 14px; }
