@@ -1,6 +1,7 @@
 // La Cajita Express · the ride
 // Any link to #express sends a surfer across the screen on a wave; the page scrolls
 // under the wave and the surfer drops you at the La Cajita Express section.
+// Scrolling down into the section by hand sends a smaller wave and surfer across too.
 // Drawn in the same line style as the logo. Falls back to a plain jump with reduced motion.
 
 (() => {
@@ -19,8 +20,9 @@
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 
   let riding = false;
+  let armed = true; // a passing ride plays once each time you scroll down into the section
 
-  function ride() {
+  function ride(carry = true) {
     if (riding) return;
     riding = true;
     const W = innerWidth;
@@ -54,7 +56,8 @@
 
     const startY = scrollY;
     const endY = target.getBoundingClientRect().top + scrollY - 12;
-    const D = Number(document.documentElement.dataset.rideMs || 2100);
+    const D = Number(document.documentElement.dataset.rideMs || (carry ? 2100 : 1700));
+    const swell = carry ? 1 : 0.62; // a passing wave is lower than the one that carries you
     let t0 = 0;
     const html = document.documentElement;
     const prevBehavior = html.style.scrollBehavior;
@@ -74,8 +77,8 @@
       // the swell rises, runs across, then settles away
       const rise = easeOut(clamp(p / 0.22));
       const fall = easeInOut(clamp((p - 0.78) / 0.22));
-      const base = H - (H * 0.5) * rise + (H * 0.62) * fall;
-      const top = base - H * 0.32 * rise;
+      const base = H - (H * 0.5 * swell) * rise + (H * 0.62) * fall;
+      const top = base - H * 0.32 * swell * rise;
       const px = -W * 0.25 + W * 1.45 * easeInOut(clamp(p / 0.92));
       const reach = Math.max(W, H) * 0.32;
       const tt = now / 1000;
@@ -105,17 +108,19 @@
       surfer.setAttribute('opacity', clamp(Math.min(p / 0.12, (1 - p) / 0.1)).toFixed(3));
 
       // the page travels under the wave
-      const sp = easeInOut(clamp((p - 0.18) / 0.62));
-      scrollTo(0, startY + (endY - startY) * sp);
+      if (carry) scrollTo(0, startY + (endY - startY) * easeInOut(clamp((p - 0.18) / 0.62)));
 
       if (p < 1) requestAnimationFrame(frame);
       else {
         svg.remove();
         html.style.scrollBehavior = prevBehavior;
         riding = false;
-        history.replaceState(null, '', '#express');
-        target.querySelector('h2')?.setAttribute('tabindex', '-1');
-        target.querySelector('h2')?.focus({ preventScroll: true });
+        armed = false;
+        if (carry) {
+          history.replaceState(null, '', '#express');
+          target.querySelector('h2')?.setAttribute('tabindex', '-1');
+          target.querySelector('h2')?.focus({ preventScroll: true });
+        }
       }
     }
     requestAnimationFrame(frame);
@@ -126,6 +131,18 @@
     if (!a || reduce.matches || e.metaKey || e.ctrlKey) return;
     e.preventDefault();
     // let the tide menu close first if the link was inside it
-    setTimeout(ride, a.closest('.wmenu') ? 350 : 0);
+    setTimeout(() => ride(true), a.closest('.wmenu') ? 350 : 0);
   });
+
+  // ---------- scrolling down into the section ----------
+  let prevY = scrollY;
+  let down = false;
+  addEventListener('scroll', () => { const y = scrollY; if (y !== prevY) down = y > prevY; prevY = y; }, { passive: true });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) { armed = true; return; }
+      if (armed && down && !riding && !reduce.matches && !document.documentElement.classList.contains('intro-running')) ride(false);
+    });
+  }, { threshold: 0.25 });
+  io.observe(target);
 })();

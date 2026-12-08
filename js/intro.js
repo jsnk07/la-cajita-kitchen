@@ -1,19 +1,138 @@
-// La Cajita Kitchen · entrance
-// Real footage: a wave rushes at the screen and its whitewater fills it. The foam settles
-// into a white page, the logo draws itself on it, then the white drains away like a wave
-// pulling back, uncovering the hero.
+// La Cajita Kitchen · entrance (about 2.3 seconds)
+// A painted shoreline seen from above, in the logo's blues: the swash rushes up the screen
+// behind a ragged white foam line, lacy foam drifting on the water. The foam fills the
+// screen with white, the logo draws itself on it, then the water washes back out and
+// uncovers the site.
 //
-// Plays once per browser session; add ?intro to the URL to see it again.
-// Video and timing live on <html>: data-intro-video (base name, .webm + .mp4), data-intro-white (second in the clip
-// when the foam covers the screen). If the clip can't play, the intro is skipped.
+// Painted live in a WebGL shader (watercolour blotches, foam lace from noise contours).
+// Plays once per browser session; add ?intro to the URL to see it again. Skipped without WebGL.
 
 (() => {
   const root = document.documentElement;
   if (!root.classList.contains('intro-running')) return;
 
-  const SRC = root.dataset.introVideo || 'video/wave'; // base name: .webm and .mp4 are offered
-  const WHITE_AT = Number(root.dataset.introWhite || 2.2);
+  const done = () => root.classList.remove('intro-running');
+  const canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+  if (!gl) return done();
 
+  const VERT = 'attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }';
+  const FRAG = `
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+    #else
+    precision mediump float;
+    #endif
+    uniform vec2 u_res;
+    uniform float u_time, u_front, u_white, u_back;
+    varying vec2 v;
+
+    const vec3 WHITE = vec3(1.);
+    const vec3 BLUE = vec3(20., 40., 126.) / 255.;
+    const vec3 TINT = vec3(90., 107., 189.) / 255.;
+    const vec3 MIST = vec3(232., 236., 249.) / 255.;
+
+    float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    float noise(vec2 p) {
+      vec2 i = floor(p), f = fract(p);
+      vec2 u = f * f * (3. - 2. * f);
+      return mix(mix(hash(i), hash(i + vec2(1., 0.)), u.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), u.x), u.y);
+    }
+    float fbm(vec2 p) {
+      float s = 0., a = .5;
+      for (int i = 0; i < 5; i++) { s += a * noise(p); p = p * 2.03 + 17.1; a *= .5; }
+      return s;
+    }
+    // lacy foam: contour lines of a drifting noise field
+    float lace(vec2 p, float t) {
+      float n = fbm(p * vec2(3.2, 5.5) + vec2(t * .04, -t * .22));
+      float l = abs(fract(n * 7.) - .5);
+      return smoothstep(.075, .025, l);
+    }
+
+    void main() {
+      vec2 uv = v;
+      vec2 p = vec2(uv.x * u_res.x / u_res.y, uv.y);
+      float t = u_time;
+
+      // white sand, like wet paper
+      float grain = fbm(p * 7.);
+      vec3 sand = mix(WHITE, MIST, .6 * grain);
+      vec3 col = sand;
+      float alpha = 1.;
+
+      // ---- the swash rushing up the screen ----
+      float fy = mix(-.25, 1.3, u_front) + .08 * (fbm(vec2(p.x * 2.1, t * .3)) - .5) + .025 * sin(p.x * 4. + t * 1.4);
+      float d = fy - uv.y;                         // > 0: under the water
+      float rag = (fbm(p * vec2(38., 52.) + t * .7) - .5) * .028;
+      if (d > 0.) {
+        float depth = clamp(d * 1.5, 0., 1.);
+        float blot = fbm(p * vec2(2.4, 3.8) + vec2(0., t * .2));
+        vec3 water = mix(TINT, BLUE, depth * .6 + (blot - .5) * .4);
+        water = mix(sand, water, .3 + .5 * depth);  // thin, see-through wash near the edge
+        water *= mix(1., .9, smoothstep(.54, .6, fbm(p * vec2(5., 8.5) - vec2(0., t * .3))));  // watercolour blotches
+        col = water;
+        col = mix(col, WHITE, lace(p, t) * .8 * smoothstep(0., .07, d));
+        float d2 = d - .34;                         // an older foam line further back
+        col = mix(col, WHITE, .85 * smoothstep(-.005, .003, d2 + rag * .6) * smoothstep(.016, .008, d2 + rag * .6));
+      }
+      // the leading foam: a chunky, ragged white ribbon with a soft blue shadow behind it
+      float w = .028 + .034 * fbm(vec2(p.x * 6., t));
+      float foam = smoothstep(-.005, .004, d + rag + .006) * smoothstep(w + .006, w, d + rag);
+      float sh = smoothstep(w + .045, w + .004, d + rag) * smoothstep(w - .004, w + .01, d + rag);
+      col = mix(col, BLUE, sh * .22);
+      col = mix(col, WHITE, foam);
+
+      // ---- foam spreads until the whole screen is white ----
+      float th = 1. - 1.45 * u_white;
+      float fill = smoothstep(th, th + .09, fbm(p * 2.6 + 4.) + .08 * noise(p * 30.));
+      col = mix(col, mix(WHITE, MIST, .25 * grain), fill);
+
+      // ---- the backwash: the white sheet slides back down, the site appears above it ----
+      if (u_back > 0.) {
+        float by = mix(1.25, -.35, u_back) + .08 * (fbm(vec2(p.x * 2.1, t * .3 + 9.)) - .5) + .03 * sin(p.x * 3.5 - t * 2.);
+        float bd = by - uv.y;                       // > 0: still covered
+        float rag2 = (fbm(p * vec2(38., 52.) - t * .7) - .5) * .028;
+        float wb = .026 + .03 * fbm(vec2(p.x * 6., t + 3.));
+        vec3 sheet = mix(mix(WHITE, MIST, .3 * grain), TINT, lace(p, t + 5.) * .16);
+        float rim = smoothstep(-.005, .004, bd + rag2 + .006) * smoothstep(wb + .006, wb, bd + rag2);
+        float line = smoothstep(.007, 0., abs(bd + rag2 - wb - .006));
+        vec3 c = mix(mix(sheet, TINT, line * .55), WHITE, rim);
+        float cover = smoothstep(-.006, .006, bd + rag2 + .008);
+        // a thin film of water left behind the edge, fading as it drains
+        float film = .32 * smoothstep(-.16, 0., bd + rag2) * (1. - cover);
+        vec3 filmCol = mix(TINT, WHITE, lace(p, t + 2.) * .7);
+        col = mix(filmCol, c, cover);
+        alpha = max(cover, film);
+      }
+      gl_FragColor = vec4(col * alpha, alpha);
+    }`;
+
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return done();
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = {};
+  ['u_res', 'u_time', 'u_front', 'u_white', 'u_back'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
+
+  const W = innerWidth;
+  const H = innerHeight;
+  // painterly: a softer, lower-resolution buffer reads as brushwork and keeps phones smooth
+  const SCALE = W * H > 1.2e6 ? 0.6 : 0.75;
+  canvas.width = Math.round(W * SCALE);
+  canvas.height = Math.round(H * SCALE);
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.uniform2f(U.u_res, W, H);
+
+  // ---------- logo on the white ----------
   const NS = 'http://www.w3.org/2000/svg';
   const make = (tag, attrs = {}, parent) => {
     const n = document.createElementNS(NS, tag);
@@ -21,121 +140,64 @@
     if (parent) parent.append(n);
     return n;
   };
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
-  const W = innerWidth;
-  const H = innerHeight;
-
-  // ---------- layers: video, then the white page with the logo ----------
   const wrap = document.createElement('div');
   wrap.className = 'intro';
   wrap.setAttribute('aria-hidden', 'true');
-
-  const video = document.createElement('video');
-  video.className = 'intro-video';
-  video.muted = true;
-  video.playsInline = true;
-  video.preload = 'auto';
-  video.setAttribute('muted', '');
-  video.setAttribute('playsinline', '');
-  ['webm', 'mp4'].forEach((ext) => {
-    const source = document.createElement('source');
-    source.src = `${SRC}.${ext}`;
-    source.type = `video/${ext}`;
-    video.append(source);
-  });
-  wrap.append(video);
-
-  const svg = make('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', class: 'intro-white' });
-  wrap.append(svg);
-  const defs = make('defs', {}, svg);
-  const clip = make('clipPath', { id: 'iw-clip' }, defs);
-  const clipPath = make('path', { d: `M0 0H${W}V${H}H0Z` }, clip);
-  const page = make('g', { 'clip-path': 'url(#iw-clip)' }, svg);
-  const white = make('rect', { width: W, height: H, fill: '#fff' }, page);
-
+  wrap.append(canvas);
+  const over = make('svg', { class: 'intro-logo', viewBox: `0 0 ${W} ${H}` });
+  wrap.append(over);
   const size = clamp(Math.min(W, H) * 0.34, 150, 270);
-  const logoG = make('g', {}, page);
+  const logoG = make('g', {}, over);
   const logo = make('svg', { x: (W - size) / 2, y: H / 2 - size * 0.66, width: size, height: size, viewBox: '14 22 334 334', overflow: 'visible' }, logoG);
   const fill = make('g', { class: 'intro-fill' }, logo);
   const draw = make('g', { class: 'intro-draw' }, logo);
   const word = make('text', { class: 'intro-word', x: W / 2, y: H / 2 + size * 0.5, 'text-anchor': 'middle', 'font-size': clamp(Math.min(W, H * 1.5) * 0.045, 26, 44) }, logoG);
   word.textContent = 'La Cajita Kitchen';
-
   fetch('img/logo.svg')
     .then((r) => (r.ok ? r.text() : Promise.reject()))
     .then((txt) => {
       const d = txt.match(/ d="([^"]+)"/)[1];
       make('path', { d, 'fill-rule': 'evenodd' }, fill);
       d.split(/(?=M)/).forEach((sub, i) => {
-        const p = make('path', { d: sub, pathLength: 1 }, draw);
-        p.style.setProperty('--d', `${(i % 12) * 0.035}s`);
+        const pth = make('path', { d: sub, pathLength: 1 }, draw);
+        pth.style.setProperty('--d', `${(i % 10) * 0.02}s`);
       });
     })
     .catch(() => make('use', { href: 'img/logo.svg#mark' }, fill));
 
-  // ---------- timeline (seconds after the foam covers the screen) ----------
-  const T = { wash: 0.45, logo: 0.35, exit: 2.0, end: 2.85 };
-  let whiteStart = 0;   // performance.now() when the wash began
-  let finished = false;
-  let exiting = false;
+  // ---------- timeline (seconds): rush, white, logo, backwash ----------
+  const T = { rush: 0.75, whiteFrom: 0.5, whiteTo: 0.95, logo: 0.85, back: 1.65, end: 2.3 };
+  let start = 0;
+  let logoOn = false;
+  let leaving = false;
 
-  function finish() {
-    if (finished) return;
-    finished = true;
-    root.classList.remove('intro-running');
-    wrap.remove();
-  }
+  function frame(now) {
+    if (!start) start = now;
+    const t = (now - start) / 1000;
 
-  function startWhite() {
-    if (whiteStart) return;
-    whiteStart = performance.now();
-    requestAnimationFrame(loop);
-  }
+    gl.uniform1f(U.u_time, t * 1.6 + 3.0);
+    gl.uniform1f(U.u_front, easeOut(clamp(t / T.rush)));
+    gl.uniform1f(U.u_white, easeInOut(clamp((t - T.whiteFrom) / (T.whiteTo - T.whiteFrom))));
+    const back = easeInOut(clamp((t - T.back) / (T.end - T.back)));
+    gl.uniform1f(U.u_back, back);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-  function loop(now) {
-    if (finished) return;
-    const t = (now - whiteStart) / 1000;
-
-    // the foam turns into a clean white page
-    white.setAttribute('opacity', clamp(t / T.wash).toFixed(3));
-    if (t > T.wash) video.pause();
-
-    if (t >= T.logo && !fill.classList.contains('on')) [fill, draw, word].forEach((n) => n.classList.add('on'));
-
-    // the white drains downward with a wavy edge, the hero appears from the top
-    if (t >= T.exit) {
-      if (!exiting) {
-        exiting = true;
-        wrap.classList.add('leaving');
-        video.remove();
-        root.classList.remove('intro-running');
-      }
-      const e = easeInOut(clamp((t - T.exit) / (T.end - T.exit)));
-      const edge = -110 + e * (H + 230);
-      const amp = 10 + 26 * Math.sin(Math.PI * e);
-      let c = `M0 ${H + 200}L${W} ${H + 200}`;
-      for (let x = W; x >= 0; x -= W / 24) c += `L${x} ${edge + Math.sin(x * 0.011 + t * 6) * amp + Math.sin(x * 0.027 - t * 4) * amp * 0.35}`;
-      clipPath.setAttribute('d', `${c}Z`);
-      logoG.setAttribute('transform', `translate(0 ${e * H * 0.18})`);
-      logoG.setAttribute('opacity', (1 - clamp(e * 1.6)).toFixed(3));
+    if (t >= T.logo && !logoOn) { logoOn = true; [fill, draw, word].forEach((n) => n.classList.add('on')); }
+    if (t >= T.back && !leaving) { leaving = true; wrap.classList.add('leaving'); done(); }
+    if (leaving) {
+      logoG.setAttribute('transform', `translate(0 ${back * H * 0.25})`);
+      logoG.setAttribute('opacity', (1 - clamp((back - 0.1) / 0.3)).toFixed(3));
     }
-    if (t >= T.end) return finish();
-    requestAnimationFrame(loop);
+    if (t < T.end) requestAnimationFrame(frame);
+    else { done(); wrap.remove(); }
   }
 
-  // ---------- video ----------
-  white.setAttribute('opacity', '0');
-  video.addEventListener('timeupdate', () => { if (video.currentTime >= WHITE_AT) startWhite(); });
-  video.addEventListener('ended', startWhite);
-  video.lastElementChild.addEventListener('error', finish); // every source failed
-  // If the clip hasn't started soon (slow network, autoplay blocked), don't make anyone wait.
-  const watchdog = setTimeout(() => { if (video.currentTime === 0) finish(); }, 2500);
-  video.addEventListener('playing', () => clearTimeout(watchdog), { once: true });
-
-  // Click, tap, key or wheel jumps straight to the white page.
-  const skip = () => { if (!whiteStart) { video.pause(); startWhite(); } else if (!exiting) whiteStart = performance.now() - T.exit * 1000; };
+  // click, tap, key or wheel: straight to the backwash
+  const skip = () => { const t = (performance.now() - start) / 1000; if (start && t < T.back) start = performance.now() - T.back * 1000; };
   wrap.addEventListener('pointerdown', skip);
   addEventListener('keydown', skip, { once: true });
   addEventListener('wheel', skip, { once: true, passive: true });
@@ -143,6 +205,5 @@
   document.body.append(wrap);
   root.classList.add('intro-mounted');
   try { sessionStorage.setItem('lck-intro', '1'); } catch (e) { /* private mode */ }
-  const p = video.play();
-  if (p && p.catch) p.catch(finish);
+  requestAnimationFrame(frame);
 })();
