@@ -37,6 +37,7 @@
   <script src="js/water.js" defer></script>
   <script src="js/water-nav.js" defer></script>
   <script src="js/liquid.js" defer></script>
+  <script src="js/express-ride.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -57,6 +58,7 @@
     <div class="wnav-links">
       <a href="#menu">Menu</a>
       <a href="#cocomax">Cocomax</a>
+      <a href="#express">Express</a>
       <a href="#find">Find us</a>
     </div>
     <button class="wnav-toggle" type="button" aria-expanded="false" aria-controls="wmenu">
@@ -75,7 +77,8 @@
     <nav aria-label="Sections, full menu">
       <a href="#menu"><sup>01</sup><span>The menu</span></a>
       <a href="#cocomax"><sup>02</sup><span>Cocomax</span></a>
-      <a href="#find"><sup>03</sup><span>Find us</span></a>
+      <a href="#express"><sup>03</sup><span>La Cajita Express</span></a>
+      <a href="#find"><sup>04</sup><span>Find us</span></a>
     </nav>
     <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cajita+Kitchen+El+Zonte" target="_blank" rel="noopener">Get directions</a>
     <p class="wmenu-foot">Tuesday to Sunday, 11am to 9pm. Playa El Zonte.</p>
@@ -189,6 +192,33 @@
           <h2>Cocomax</h2>
           <p class="coco-lead">Double espresso, coconut water, coconut flesh.</p>
           <p class="coco-price">[price] at the bar. Ask for it by name.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- La Cajita Express -->
+    <section class="express" id="express" data-nav-theme="light">
+      <div class="wrap express-grid">
+        <figure class="express-photo rv">
+          <div class="window">
+            <img loading="lazy" decoding="async" data-liquid onerror="this.remove()"
+              src="img/webp/express-surf-1400.webp"
+              srcset="img/webp/express-surf-800.webp 800w, img/webp/express-surf-1400.webp 1400w"
+              sizes="(max-width: 45rem) 100vw, 58vw"
+              alt="A surfer in a red jersey launching off a wave at La Cajita Express, pelicans flying behind">
+          </div>
+        </figure>
+        <div class="express-info rv">
+          <p class="eyebrow">Surf event</p>
+          <h2>La Cajita <em>Express</em></h2>
+          <p class="express-lead">An expression session surf event.</p>
+          <blockquote class="express-quote">
+            <p>“The inaugural La Cajita Express was totally sick!”</p>
+            <footer>@LaCajitaExpress, January 2026</footer>
+          </blockquote>
+          <div class="acts">
+            <a class="btn" href="https://x.com/LaCajitaExpress" target="_blank" rel="noopener">Follow @LaCajitaExpress</a>
+          </div>
         </div>
       </div>
     </section>

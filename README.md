@@ -25,6 +25,7 @@ video/                intro clip (wave.webm + wave.mp4), see video/README.md
 js/water.js           faint caustic light moving across the whole page
 js/water-nav.js       liquid-glass nav with a flowing water drop, numbered tide menu
 js/liquid.js          WebGL photos that bend, ripple and catch underwater light
+js/express-ride.js    a surfer on a wave carries you to the La Cajita Express section
 js/main.js            open/closed badge (El Salvador time) and the menu tabs
 img/                  source photos and logo.svg (traced from the official logo)
 img/webp/             optimized WebP exports used by the page
@@ -45,6 +46,10 @@ docs/SPEC.md          design and implementation spec
 - **Intro:** plays `video/wave` once per browser session; skipped if the clip is missing. Add `?intro` to the URL to replay it. Click, tap, scroll or press a key to skip.
 - **Liquid photos:** any `<img data-liquid>` is redrawn in WebGL. `data-caustic` sets the strength of the underwater light (default 0.16, same as the hero).
 - Everything interactive switches off with `prefers-reduced-motion`; without WebGL the plain photos show.
+
+## La Cajita Express photo
+
+Save the photo as `img/express-surf.jpg` and run `python3 scripts/optimize-images.py`. Until then the section shows a blue panel.
 
 ## Palette
 

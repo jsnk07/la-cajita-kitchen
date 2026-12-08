@@ -312,6 +312,22 @@ html.intro-running .hero *, html.intro-running .brand, html.intro-running .wnav 
 .coco-lead { margin-top: 18px; font-family: var(--display); font-size: clamp(24px, 2.4vw, 32px); line-height: 1.25; max-width: 24ch; }
 .coco-price { display: inline-block; margin-top: 26px; padding: 10px 18px; border-radius: 999px; background: rgb(var(--blue-rgb) / .07); font-weight: 500; }
 
+/* ---------- La Cajita Express ---------- */
+.express { padding: clamp(40px, 6vw, 100px) 0 clamp(80px, 10vw, 140px); }
+.express-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.express-photo .window { aspect-ratio: 3 / 2; background: linear-gradient(160deg, var(--blue-tint), var(--blue)); }
+.express h2 { font-size: clamp(44px, 5vw, 72px); }
+.express h2 em { color: var(--blue-tint); }
+.express-info .eyebrow { margin-bottom: 14px; }
+.express-lead { margin-top: 18px; font-family: var(--display); font-size: clamp(24px, 2.4vw, 32px); line-height: 1.25; }
+.express-quote { margin: 26px 0 0; padding: 18px 22px; border-left: 2px solid var(--blue); background: rgb(var(--blue-rgb) / .05); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.express-quote p { font-size: 18px; }
+.express-quote footer { margin-top: 6px; font-size: 14px; color: var(--ink-soft); }
+.express:focus-within h2:focus { outline: none; }
+
+/* the ride: a surfer carries you to the Express section */
+.ride { position: fixed; inset: 0; z-index: 60; width: 100%; height: 100%; pointer-events: none; }
+
 /* ---------- Find us ---------- */
 .find { padding: 0 12px; }
 .find-window {
@@ -383,6 +399,8 @@ html.intro-running .hero *, html.intro-running .brand, html.intro-running .wnav 
   .coco-lead { margin-top: 10px; font-size: 19px; }
   .coco-price { margin-top: 14px; padding: 8px 12px; font-size: 13px; border-radius: 14px; }
   .porthole { border-radius: 120px 120px var(--radius-sm) var(--radius-sm); }
+
+  .express-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 
   .find { padding: 0 8px; }
   .find-window { padding: 96px 14px; border-radius: var(--radius); }

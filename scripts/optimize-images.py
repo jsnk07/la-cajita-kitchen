@@ -17,12 +17,16 @@ WIDTHS = {
     "story-brindis-cocomax.jpg": [800, 1600],
     "footer-terraza-atardecer.jpg": [800, 1600],
     "cocomax-recorte.png": [521],
+    "express-surf.jpg": [800, 1400],
 }
 
 
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     for name, widths in WIDTHS.items():
+        if not (SRC / name).exists():
+            print(f"skip {name} (not found)")
+            continue
         im = Image.open(SRC / name)
         keep_alpha = im.mode in ("RGBA", "LA", "P")
         im = im.convert("RGBA" if keep_alpha else "RGB")
