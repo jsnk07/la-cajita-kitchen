@@ -20,7 +20,8 @@ python3 -m http.server 8000
 ```
 index.html            page markup
 css/styles.css        tokens, sections, scroll-driven animation
-js/intro.js           entrance: a wave breaks, foam floods the screen, the logo draws in
+js/intro.js           entrance: real wave footage, its foam turns into a white page, the logo draws in
+video/                intro clip (wave.webm + wave.mp4), see video/README.md
 js/water.js           faint caustic light moving across the whole page
 js/water-nav.js       liquid-glass nav with a flowing water drop, numbered tide menu
 js/liquid.js          WebGL photos that bend, ripple and catch underwater light
@@ -41,7 +42,7 @@ docs/SPEC.md          design and implementation spec
 
 ## Interaction
 
-- **Intro:** plays once per browser session. Add `?intro` to the URL to replay it. Click, tap, scroll or press a key to skip.
+- **Intro:** plays `video/wave` once per browser session; skipped if the clip is missing. Add `?intro` to the URL to replay it. Click, tap, scroll or press a key to skip.
 - **Liquid photos:** any `<img data-liquid>` is redrawn in WebGL. `data-caustic` sets the strength of the underwater light (default 0.16, same as the hero).
 - Everything interactive switches off with `prefers-reduced-motion`; without WebGL the plain photos show.
 
