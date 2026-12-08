@@ -105,6 +105,7 @@
     }
     if (root.classList.contains('menu-open')) theme = 'dark';
     nav.dataset.theme = theme;
+    root.dataset.navTheme = theme; // the logo button follows the same light/dark switch
 
     const line = innerHeight * 0.4;
     let found = null;

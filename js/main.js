@@ -1,4 +1,4 @@
-// La Cajita Kitchen · status badge + "Pick a board" menu
+// La Cajita Kitchen · status badge, menu tabs and reveal-on-scroll
 
 const MENU = [
   { name: 'Crepes', items: [['Complete'], ['Goat'], ['Banana Nutella']] },
@@ -50,7 +50,16 @@ function initMenu() {
   if (!boards.length || !card) return;
   const title = card.querySelector('h3');
   const list = card.querySelector('ul');
+  const drop = document.querySelector('.tab-drop');
   let flip = false;
+
+  // The active tab sits in a blue drop that springs from tab to tab.
+  function moveDrop() {
+    const on = boards.find((b) => b.getAttribute('aria-pressed') === 'true');
+    if (!drop || !on) return;
+    drop.style.width = `${on.offsetWidth}px`;
+    drop.style.transform = `translateX(${on.offsetLeft}px)`;
+  }
 
   function render(i) {
     const cat = MENU[i];
@@ -70,11 +79,26 @@ function initMenu() {
     // Alternate between two identical keyframe sets so the entrance replays on every switch.
     flip = !flip;
     card.className = `card k${i} ${flip ? 'b' : 'a'}`;
+    moveDrop();
   }
 
   boards.forEach((b) => b.addEventListener('click', () => render(Number(b.dataset.board))));
+  moveDrop();
+  addEventListener('resize', moveDrop);
+  document.fonts?.ready.then(moveDrop);
+}
+
+// ---------- Reveal on scroll ----------
+function initReveal() {
+  const items = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('in')); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  items.forEach((el) => io.observe(el));
 }
 
 updateStatus();
 setInterval(updateStatus, 60_000);
 initMenu();
+initReveal();

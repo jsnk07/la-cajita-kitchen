@@ -105,7 +105,7 @@
 
     const item = {
       img, canvas, gl, u, ready: false, visible: false, hover: 0, mx: 0.5, my: 0.5,
-      edge: img.closest('.tile') ? 1 : 0,
+      edge: 0,
       pos: img.closest('.hero') ? 0.1 : 0,
       caust: Number(img.dataset.caustic || 0.08),
     };

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La Cajita Kitchen · El Zonte, El Salvador</title>
   <meta name="description" content="Crepes, smash burgers and the Cocomax, on the sand at El Zonte. A French family kitchen under a palm roof. Open Tuesday to Sunday, 11am to 9pm.">
-  <meta name="theme-color" content="#14287e">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 
   <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/webp/hero-ola-surfers-1120.webp" imagesrcset="img/webp/hero-ola-surfers-640.webp 640w, img/webp/hero-ola-surfers-1120.webp 1120w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
   <script>
@@ -34,6 +34,7 @@
     })();
   </script>
   <script src="js/intro.js" defer></script>
+  <script src="js/water.js" defer></script>
   <script src="js/water-nav.js" defer></script>
   <script src="js/liquid.js" defer></script>
   <script src="js/bubbles.js" defer></script>
@@ -45,6 +46,11 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="6"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"/></filter>
 </svg>
+
+<!-- Fixed header: logo + water navigation -->
+<a class="brand" href="#top" aria-label="La Cajita Kitchen, back to top">
+  <svg class="logo" viewBox="14 22 334 334" aria-hidden="true" focusable="false"><use href="img/logo.svg#mark"/></svg>
+</a>
 
 <nav class="wnav" aria-label="Sections" data-theme="dark">
   <div class="wnav-glass">
@@ -61,13 +67,13 @@
   </div>
 </nav>
 
-<div class="wmenu on-dark" id="wmenu">
+<div class="wmenu" id="wmenu">
   <div class="wmenu-water">
     <svg class="wmenu-crest" viewBox="0 0 2400 70" preserveAspectRatio="none" aria-hidden="true">
       <path class="c2" d="M0 34Q150 4 300 34T600 34T900 34T1200 34T1500 34T1800 34T2100 34T2400 34V70H0Z"/>
       <path class="c1" d="M0 40Q150 12 300 40T600 40T900 40T1200 40T1500 40T1800 40T2100 40T2400 40V70H0Z"/>
     </svg>
-    <nav aria-label="Sections, mobile">
+    <nav aria-label="Sections, full menu">
       <a href="#menu"><sup>01</sup><span>The menu</span></a>
       <a href="#cocomax"><sup>02</sup><span>Cocomax</span></a>
       <a href="#find"><sup>03</sup><span>Find us</span></a>
@@ -78,129 +84,145 @@
 </div>
 
 <div id="top">
-  <!-- 3.1 Hero -->
-  <header class="hero on-dark" data-nav-theme="dark">
-    <img
-      src="img/webp/hero-ola-surfers-1120.webp"
-      srcset="img/webp/hero-ola-surfers-640.webp 640w, img/webp/hero-ola-surfers-1120.webp 1120w"
-      sizes="100vw" width="1120" height="1090" fetchpriority="high" data-liquid data-caustic="0.2"
-      alt="Surfers on a clean wave at El Zonte, seen from the restaurant">
-
-    <div class="bar">
-      <a href="#top" aria-label="La Cajita Kitchen, back to top"><svg class="logo" viewBox="14 22 334 334" aria-hidden="true" focusable="false"><use href="img/logo.svg#mark"/></svg></a>
-    </div>
-
-    <div class="hero-t">
-      <div>
-        <h1><span class="ln"><span>Come in</span></span> <span class="ln"><span>from the water</span></span></h1>
+  <!-- Hero -->
+  <header class="hero" data-nav-theme="dark">
+    <div class="hero-window">
+      <img
+        src="img/webp/hero-ola-surfers-1120.webp"
+        srcset="img/webp/hero-ola-surfers-640.webp 640w, img/webp/hero-ola-surfers-1120.webp 1120w"
+        sizes="100vw" width="1120" height="1090" fetchpriority="high" data-liquid data-caustic="0.16"
+        alt="Surfers on a clean wave at El Zonte, seen from the restaurant">
+      <div class="hero-copy">
+        <h1><span class="ln"><span>Come in</span></span> <span class="ln"><em>from the water</em></span></h1>
         <p class="sub fx fx2">Crepes, smash burgers and the Cocomax, on the sand at El Zonte.</p>
         <div class="acts fx fx3">
           <a class="btn btn-light" href="#find">Get directions</a>
           <a class="lnk" href="#menu">Pick a board, pick lunch</a>
         </div>
       </div>
-      <p class="now-wrap"><span class="now" data-status>Open Tuesday to Sunday, 11am to 9pm</span></p>
+      <p class="status fx fx4"><span class="dot" aria-hidden="true"></span><span data-status>Open Tuesday to Sunday, 11am to 9pm</span></p>
     </div>
-
-    <a class="cue" href="#story">Scroll</a>
   </header>
 
-  <main class="page" data-nav-theme="light">
-    <div class="in">
-      <!-- 3.2 Story -->
-      <section class="story" id="story" aria-label="Our story">
+  <main>
+    <!-- Story -->
+    <section class="story" id="story" data-nav-theme="light" aria-label="Our story">
+      <div class="wrap">
         <div class="story-top">
-          <p class="state">A French family kitchen under a palm roof, with the wave breaking out front.</p>
-          <p>Come in salty and sit down. Crepes, smash burgers and coconut coffee, with your feet still wet.</p>
+          <p class="statement rv">A French family kitchen under a palm roof, with the wave <em>breaking out front.</em></p>
+          <p class="lede rv">Come in salty and sit down. Crepes, smash burgers and coconut coffee, with your feet still wet.</p>
         </div>
-        <div class="mosaic">
-          <figure class="tile t-a unfold">
-            <img class="pxa" loading="lazy" decoding="async"
-              data-liquid
-              src="img/webp/story-terraza-techo-palma-952.webp"
-              srcset="img/webp/story-terraza-techo-palma-640.webp 640w, img/webp/story-terraza-techo-palma-952.webp 952w"
-              sizes="(max-width: 45rem) 100vw, 66vw" width="952" height="1269"
-              alt="Long wooden tables and woven chairs under the palm roof">
+        <div class="gallery">
+          <figure class="shot rv">
+            <div class="window">
+              <img loading="lazy" decoding="async" data-liquid
+                src="img/webp/story-terraza-techo-palma-952.webp"
+                srcset="img/webp/story-terraza-techo-palma-640.webp 640w, img/webp/story-terraza-techo-palma-952.webp 952w"
+                sizes="(max-width: 45rem) 100vw, 33vw" width="952" height="1269"
+                alt="Long wooden tables and woven chairs under the palm roof">
+            </div>
             <figcaption>Lunch under the palm roof</figcaption>
           </figure>
-          <figure class="tile t-b unfold">
-            <img class="pxa" loading="lazy" decoding="async"
-              data-liquid
-              src="img/webp/story-sunset-palmeras-1000.webp"
-              srcset="img/webp/story-sunset-palmeras-640.webp 640w, img/webp/story-sunset-palmeras-1000.webp 1000w"
-              sizes="(max-width: 45rem) 50vw, 33vw" width="1000" height="1333"
-              alt="The sun going down behind the palms on the beach at El Zonte">
+          <figure class="shot rv">
+            <div class="window">
+              <img loading="lazy" decoding="async" data-liquid
+                src="img/webp/story-sunset-palmeras-1000.webp"
+                srcset="img/webp/story-sunset-palmeras-640.webp 640w, img/webp/story-sunset-palmeras-1000.webp 1000w"
+                sizes="(max-width: 45rem) 100vw, 33vw" width="1000" height="1333"
+                alt="The sun going down behind the palms on the beach at El Zonte">
+            </div>
             <figcaption>Sunset, every night</figcaption>
           </figure>
-          <figure class="tile t-c unfold">
-            <img class="pxa" loading="lazy" decoding="async"
-              data-liquid
-              src="img/webp/story-brindis-cocomax-1600.webp"
-              srcset="img/webp/story-brindis-cocomax-800.webp 800w, img/webp/story-brindis-cocomax-1600.webp 1600w"
-              sizes="(max-width: 45rem) 50vw, 33vw" width="1600" height="900"
-              alt="Three guests toasting with Cocomax on the terrace">
+          <figure class="shot rv">
+            <div class="window">
+              <img loading="lazy" decoding="async" data-liquid
+                src="img/webp/story-brindis-cocomax-1600.webp"
+                srcset="img/webp/story-brindis-cocomax-800.webp 800w, img/webp/story-brindis-cocomax-1600.webp 1600w"
+                sizes="(max-width: 45rem) 100vw, 33vw" width="1600" height="900"
+                alt="Three guests toasting with Cocomax on the terrace">
+            </div>
             <figcaption>All company welcome</figcaption>
           </figure>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 3.3 Menu -->
-      <section class="menu" id="menu">
-        <h2 class="rv">Pick a board</h2>
-        <p>Five in the quiver, one for each part of the menu.</p>
-        <div class="fan" role="group" aria-label="Menu categories">
-          <div class="slot f0"><div class="bob"><button type="button" class="bd c0" data-board="0" aria-pressed="false" aria-controls="menu-card"><span>Crepes</span></button></div></div>
-          <div class="slot f1"><div class="bob"><button type="button" class="bd c1" data-board="1" aria-pressed="false" aria-controls="menu-card"><span>Burgers</span></button></div></div>
-          <div class="slot f2"><div class="bob"><button type="button" class="bd c2" data-board="2" aria-pressed="true" aria-controls="menu-card"><span>Coffee</span></button></div></div>
-          <div class="slot f3"><div class="bob"><button type="button" class="bd c3" data-board="3" aria-pressed="false" aria-controls="menu-card"><span>Bowls</span></button></div></div>
-          <div class="slot f4"><div class="bob"><button type="button" class="bd c4" data-board="4" aria-pressed="false" aria-controls="menu-card"><span>Sunset</span></button></div></div>
+    <!-- Menu -->
+    <section class="menu" id="menu" data-nav-theme="light">
+      <div class="wrap menu-grid">
+        <div class="menu-head rv">
+          <h2>Pick a board</h2>
+          <p>Five in the quiver, one for each part of the menu.</p>
+          <p class="fine">A 10% gratuity is added to all bills. Burgers can sell out at the lunch peak.</p>
         </div>
-        <div class="card k2 a" id="menu-card" data-card aria-live="polite">
-          <h3>Coffee</h3>
-          <ul>
-            <li><span>Cocomax</span><span></span></li>
-            <li><span>Iced volcano coffee</span><span></span></li>
-            <li><span>Oat or almond milk</span><span></span></li>
-            <li><span>Tea, black or green</span><span></span></li>
-          </ul>
+        <div class="glass menu-panel rv">
+          <div class="tabs" role="group" aria-label="Menu categories">
+            <span class="tab-drop" aria-hidden="true"></span>
+            <button type="button" class="tab" data-board="0" aria-pressed="false" aria-controls="menu-card">Crepes</button>
+            <button type="button" class="tab" data-board="1" aria-pressed="false" aria-controls="menu-card">Burgers</button>
+            <button type="button" class="tab" data-board="2" aria-pressed="true" aria-controls="menu-card">Coffee</button>
+            <button type="button" class="tab" data-board="3" aria-pressed="false" aria-controls="menu-card">Bowls</button>
+            <button type="button" class="tab" data-board="4" aria-pressed="false" aria-controls="menu-card">Sunset</button>
+          </div>
+          <div class="card k2 a" id="menu-card" data-card aria-live="polite">
+            <h3>Coffee</h3>
+            <ul>
+              <li><span>Cocomax</span><span></span></li>
+              <li><span>Iced volcano coffee</span><span></span></li>
+              <li><span>Oat or almond milk</span><span></span></li>
+              <li><span>Tea, black or green</span><span></span></li>
+            </ul>
+          </div>
         </div>
-        <p class="fine">A 10% gratuity is added to all bills. Burgers can sell out at the lunch peak.</p>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <!-- 3.4 Cocomax -->
-    <section class="coco on-dark" id="cocomax" data-nav-theme="dark">
-      <div class="dome"><div class="disc rise"></div></div>
-      <h2 aria-label="Cocomax"><span class="l" aria-hidden="true">C</span><span class="l l1" aria-hidden="true">o</span><span class="l l2" aria-hidden="true">c</span><span class="l l3" aria-hidden="true">o</span><span class="l l4" aria-hidden="true">m</span><span class="l l5" aria-hidden="true">a</span><span class="l l6" aria-hidden="true">x</span></h2>
-      <img class="cut up" loading="lazy" decoding="async" src="img/webp/cocomax-recorte-521.webp" width="521" height="610" alt="A Cocomax being poured at the bar">
-      <div class="ghost" aria-hidden="true">Cocomax</div>
-      <p class="tag t1">Double espresso, coconut water, coconut flesh.</p>
-      <p class="tag t2">[price] at the bar. Ask for it by name.</p>
+    <!-- Cocomax -->
+    <section class="coco" id="cocomax" data-nav-theme="light">
+      <div class="wrap coco-grid">
+        <figure class="coco-photo rv">
+          <div class="porthole">
+            <img loading="lazy" decoding="async" src="img/webp/cocomax-recorte-521.webp" width="521" height="610" alt="Max adding the straw to a Cocomax at the bar">
+          </div>
+        </figure>
+        <div class="coco-info rv">
+          <p class="eyebrow">At the bar</p>
+          <h2>Cocomax</h2>
+          <p class="coco-lead">Double espresso, coconut water, coconut flesh.</p>
+          <p class="coco-price">[price] at the bar. Ask for it by name.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Find us -->
+    <section class="find" id="find" data-nav-theme="dark">
+      <div class="find-window">
+        <img loading="lazy" decoding="async" data-liquid data-caustic="0.12"
+          src="img/webp/footer-terraza-atardecer-1600.webp"
+          srcset="img/webp/footer-terraza-atardecer-800.webp 800w, img/webp/footer-terraza-atardecer-1600.webp 1600w"
+          sizes="100vw" width="1600" height="1200"
+          alt="The terrace under the palm roof at dusk, string lights on and the sea behind">
+        <div class="glass glass-dark find-card rv">
+          <h2>Open until <em>nine</em></h2>
+          <dl class="roll">
+            <div><dt>Where</dt><dd>Playa El Zonte, La Libertad</dd></div>
+            <div><dt>Open</dt><dd>Tuesday to Sunday, 11am to 9pm</dd></div>
+            <div><dt>Sunset happy hour</dt><dd>5 to 6pm</dd></div>
+          </dl>
+          <div class="acts">
+            <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cajita+Kitchen+El+Zonte" target="_blank" rel="noopener">Open in Maps</a>
+            <a class="lnk" href="https://x.com/LaCajitaKitchen" target="_blank" rel="noopener">@LaCajitaKitchen on X</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <!-- 3.5 Footer -->
-  <footer class="last on-dark" id="find" data-nav-theme="dark">
-    <img class="pxa" loading="lazy" decoding="async"
-      data-liquid
-              src="img/webp/footer-terraza-atardecer-1600.webp"
-      srcset="img/webp/footer-terraza-atardecer-800.webp 800w, img/webp/footer-terraza-atardecer-1600.webp 1600w"
-      sizes="100vw" width="1600" height="1200"
-      alt="The terrace under the palm roof at dusk, string lights on and the sea behind">
-    <div>
-      <h2>Open until nine</h2>
-      <dl class="roll">
-        <div><dt>Where</dt><dd>Playa El Zonte, La Libertad</dd></div>
-        <div><dt>Open</dt><dd>Tuesday to Sunday, 11am to 9pm</dd></div>
-        <div><dt>Sunset happy hour</dt><dd>5 to 6pm</dd></div>
-      </dl>
-      <div class="acts">
-        <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cajita+Kitchen+El+Zonte" target="_blank" rel="noopener">Open in Maps</a>
-        <a class="lnk" href="https://x.com/LaCajitaKitchen" target="_blank" rel="noopener">@LaCajitaKitchen on X</a>
-      </div>
-      <p class="note">Family owned, French inspired, and open to all company. In December 2025 the press reported La Cajita as the first restaurant in El Salvador to hold bitcoin on its balance sheet.</p>
+  <footer class="foot" data-nav-theme="light">
+    <div class="wrap foot-in">
       <svg class="logo" viewBox="14 22 334 334" role="img" aria-label="La Cajita Kitchen"><use href="img/logo.svg#mark"/></svg>
-      <p>La Cajita Kitchen, El Salvador. Closed Mondays.</p>
+      <p class="note">Family owned, French inspired, and open to all company. In December 2025 the press reported La Cajita as the first restaurant in El Salvador to hold bitcoin on its balance sheet.</p>
+      <p class="sign">La Cajita Kitchen, El Salvador. Closed Mondays.</p>
     </div>
   </footer>
 </div>

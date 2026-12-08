@@ -2,7 +2,9 @@
 
 One-page website for La Cajita Kitchen, Playa El Zonte, El Salvador.
 
-**Hero → Story → Menu ("Pick a board") → Cocomax → Find us**
+**Intro → Hero → Story → Menu → Cocomax → Find us**
+
+Design: clear shallow water. A white page with faint moving blue light, content on frosted glass, photos in rounded windows. Type: Instrument Serif + Figtree.
 
 Static HTML, CSS and vanilla JS. No build step and no dependencies.
 
@@ -19,6 +21,7 @@ python3 -m http.server 8000
 index.html            page markup
 css/styles.css        tokens, sections, scroll-driven animation
 js/intro.js           entrance: a wave breaks, foam floods the screen, the logo draws in
+js/water.js           faint caustic light moving across the whole page
 js/water-nav.js       liquid-glass nav with a flowing water drop, numbered tide menu
 js/liquid.js          WebGL photos that bend, ripple and catch underwater light
 js/bubbles.js         rising bubbles that react to the cursor, clicks and scroll
