@@ -21,12 +21,11 @@
   <link rel="preload" as="image" href="img/webp/hero-ola-surfers-1120.webp" imagesrcset="img/webp/hero-ola-surfers-640.webp 640w, img/webp/hero-ola-surfers-1120.webp 1120w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
   <script>
-    // Play the wave intro once per session (or whenever the URL has ?intro).
+    // Play the wave intro on every page load (skippable).
     (function () {
       var r = document.documentElement;
       try {
-        var force = /[?&]intro\b/.test(location.search);
-        if ((force || !sessionStorage.getItem('lck-intro')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
           r.classList.add('intro-running');
           setTimeout(function () { if (!r.classList.contains('intro-mounted')) r.classList.remove('intro-running'); }, 4000);
         }

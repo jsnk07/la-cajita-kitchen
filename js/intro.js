@@ -8,7 +8,7 @@
 // uncovers the site.
 //
 // Painted live in a WebGL shader (watercolour blotches, foam lace from noise contours).
-// Plays once per browser session; add ?intro to the URL to see it again. Skipped without WebGL.
+// Plays on every page load (click, tap, key or wheel skips it). Skipped without WebGL.
 // The same water is reused by the La Cajita Express section: window.LCWash.play({ waterOnly: true, onCovered, onDone }),
 // which plays only the wash (no white screen, no logo) over the page.
 
@@ -241,5 +241,4 @@
   const ok = play({ ocean: !!window.LCOcean, globalSkip: true, onLeave: done, onDone: done });
   if (!ok) return done();
   root.classList.add('intro-mounted');
-  try { sessionStorage.setItem('lck-intro', '1'); } catch (e) { /* private mode */ }
 })();
