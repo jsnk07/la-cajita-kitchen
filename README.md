@@ -42,7 +42,7 @@ docs/SPEC.md          design and implementation spec
 ## Interaction
 
 - **Intro:** plays once per browser session. Add `?intro` to the URL to replay it. Click, tap, scroll or press a key to skip.
-- **Liquid photos:** any `<img data-liquid>` is redrawn in WebGL. `data-caustic="0.2"` sets the strength of the underwater light (default 0.08).
+- **Liquid photos:** any `<img data-liquid>` is redrawn in WebGL. `data-caustic` sets the strength of the underwater light (default 0.16, same as the hero).
 - Everything interactive switches off with `prefers-reduced-motion`; without WebGL the plain photos show.
 
 ## Palette
