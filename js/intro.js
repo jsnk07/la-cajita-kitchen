@@ -6,12 +6,13 @@
 //
 // Painted live in a WebGL shader (watercolour blotches, foam lace from noise contours).
 // Plays once per browser session; add ?intro to the URL to see it again. Skipped without WebGL.
-// The same wash is reused by the La Cajita Express section: window.LCWash.play({ word, onCovered, onLeave, onDone }).
+// The same water is reused by the La Cajita Express section: window.LCWash.play({ waterOnly: true, onCovered, onDone }),
+// which plays only the wash (no white screen, no logo) over the page.
 
 (() => {
   const root = document.documentElement;
 
-  function play({ word: label = 'La Cajita Kitchen', onCovered, onLeave, onDone, globalSkip = false } = {}) {
+  function play({ word: label = 'La Cajita Kitchen', waterOnly = false, onCovered, onLeave, onDone, globalSkip = false } = {}) {
     const canvas = document.createElement('canvas');
     const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
     if (!gl) return false;
@@ -24,7 +25,7 @@
       precision mediump float;
       #endif
       uniform vec2 u_res;
-      uniform float u_time, u_front, u_white, u_back;
+      uniform float u_time, u_front, u_white, u_back, u_waterOnly;
       varying vec2 v;
 
       const vec3 WHITE = vec3(1.);
@@ -50,7 +51,14 @@
         return smoothstep(.075, .025, l);
       }
 
-      void main() {
+      vec3 waterAt(vec2 p, float depth, float t, vec3 under) {
+      float blot = fbm(p * vec2(2.4, 3.8) + vec2(0., t * .2));
+      vec3 water = mix(TINT, BLUE, depth * .6 + (blot - .5) * .4);
+      water = mix(under, water, .3 + .5 * depth);
+      return water * mix(1., .9, smoothstep(.54, .6, fbm(p * vec2(5., 8.5) - vec2(0., t * .3))));
+    }
+
+    void main() {
         vec2 uv = v;
         vec2 p = vec2(uv.x * u_res.x / u_res.y, uv.y);
         float t = u_time;
@@ -67,11 +75,7 @@
         float rag = (fbm(p * vec2(38., 52.) + t * .7) - .5) * .028;
         if (d > 0.) {
           float depth = clamp(d * 1.5, 0., 1.);
-          float blot = fbm(p * vec2(2.4, 3.8) + vec2(0., t * .2));
-          vec3 water = mix(TINT, BLUE, depth * .6 + (blot - .5) * .4);
-          water = mix(sand, water, .3 + .5 * depth);  // thin, see-through wash near the edge
-          water *= mix(1., .9, smoothstep(.54, .6, fbm(p * vec2(5., 8.5) - vec2(0., t * .3))));  // watercolour blotches
-          col = water;
+          col = waterAt(p, depth, t, sand);             // thin, see-through wash near the edge; watercolour blotches
           col = mix(col, WHITE, lace(p, t) * .8 * smoothstep(0., .07, d));
           float d2 = d - .34;                         // an older foam line further back
           col = mix(col, WHITE, .85 * smoothstep(-.005, .003, d2 + rag * .6) * smoothstep(.016, .008, d2 + rag * .6));
@@ -82,6 +86,8 @@
         float sh = smoothstep(w + .045, w + .004, d + rag) * smoothstep(w - .004, w + .01, d + rag);
         col = mix(col, BLUE, sh * .22);
         col = mix(col, WHITE, foam);
+        // water only: the page shows above the wash instead of sand
+        alpha = mix(1., smoothstep(-.005, .004, d + rag + .006), u_waterOnly);
 
         // ---- foam spreads until the whole screen is white ----
         float th = 1. - 1.45 * u_white;
@@ -94,7 +100,8 @@
           float bd = by - uv.y;                       // > 0: still covered
           float rag2 = (fbm(p * vec2(38., 52.) - t * .7) - .5) * .028;
           float wb = .026 + .03 * fbm(vec2(p.x * 6., t + 3.));
-          vec3 sheet = mix(mix(WHITE, MIST, .3 * grain), TINT, lace(p, t + 5.) * .16);
+          vec3 sheet = mix(mix(mix(WHITE, MIST, .3 * grain), TINT, lace(p, t + 5.) * .16),
+                         mix(waterAt(p, .85, t, sand), WHITE, lace(p, t) * .7), u_waterOnly);
           float rim = smoothstep(-.005, .004, bd + rag2 + .006) * smoothstep(wb + .006, wb, bd + rag2);
           float line = smoothstep(.007, 0., abs(bd + rag2 - wb - .006));
           vec3 c = mix(mix(sheet, TINT, line * .55), WHITE, rim);
@@ -121,7 +128,7 @@
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = {};
-    ['u_res', 'u_time', 'u_front', 'u_white', 'u_back'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
+    ['u_res', 'u_time', 'u_front', 'u_white', 'u_back', 'u_waterOnly'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
 
     const W = innerWidth;
     const H = innerHeight;
@@ -131,6 +138,7 @@
     canvas.height = Math.round(H * SCALE);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(U.u_res, W, H);
+    gl.uniform1f(U.u_waterOnly, waterOnly ? 1 : 0);
 
     // ---------- logo on the white ----------
     const NS = 'http://www.w3.org/2000/svg';
@@ -149,7 +157,7 @@
     wrap.setAttribute('aria-hidden', 'true');
     wrap.append(canvas);
     const over = make('svg', { class: 'intro-logo', viewBox: `0 0 ${W} ${H}` });
-    wrap.append(over);
+    if (!waterOnly) wrap.append(over);
     const size = clamp(Math.min(W, H) * 0.34, 150, 270);
     const logoG = make('g', {}, over);
     const logo = make('svg', { x: (W - size) / 2, y: H / 2 - size * 0.66, width: size, height: size, viewBox: '14 22 334 334', overflow: 'visible' }, logoG);
@@ -170,7 +178,9 @@
       .catch(() => make('use', { href: 'img/logo.svg#mark' }, fill));
 
     // ---------- timeline (seconds): rush, white, logo, backwash ----------
-    const T = { rush: 0.75, whiteFrom: 0.5, whiteTo: 0.95, logo: 0.85, back: 1.65, end: 2.3 };
+    const T = waterOnly
+      ? { rush: 0.7, whiteFrom: 99, whiteTo: 0.72, logo: 99, back: 0.82, end: 1.5 }   // just the water: in and back out
+      : { rush: 0.75, whiteFrom: 0.5, whiteTo: 0.95, logo: 0.85, back: 1.65, end: 2.3 };
     let start = 0;
     let logoOn = false;
     let covered = false;
@@ -182,7 +192,7 @@
 
       gl.uniform1f(U.u_time, t * 1.6 + 3.0);
       gl.uniform1f(U.u_front, easeOut(clamp(t / T.rush)));
-      gl.uniform1f(U.u_white, easeInOut(clamp((t - T.whiteFrom) / (T.whiteTo - T.whiteFrom))));
+      gl.uniform1f(U.u_white, waterOnly ? 0 : easeInOut(clamp((t - T.whiteFrom) / (T.whiteTo - T.whiteFrom))));
       const back = easeInOut(clamp((t - T.back) / (T.end - T.back)));
       gl.uniform1f(U.u_back, back);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

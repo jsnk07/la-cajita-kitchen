@@ -1,7 +1,7 @@
 // La Cajita Express · arrival
-// Clicking a link to #express, or scrolling down into the section, plays the same shoreline
-// wash as the entrance: the water rushes up, the screen goes white, the page settles on the
-// section under the foam, the logo draws in over "La Cajita Express", and the water washes back.
+// Clicking a link to #express, or scrolling down into the section, plays the entrance's water:
+// the wash rushes up over the screen, the page settles on the section under it, and the
+// water washes back out to show the section.
 
 (() => {
   const target = document.getElementById('express');
@@ -25,7 +25,7 @@
     armed = false;
     root.classList.add('washing');
     const ok = window.LCWash.play({
-      word: 'La Cajita Express',
+      waterOnly: true,
       onCovered: settle,
       onLeave: () => root.classList.remove('washing'),
       onDone: () => {
