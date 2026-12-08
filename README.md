@@ -35,8 +35,7 @@ docs/SPEC.md          design and implementation spec
 
 ## Editing content
 
-- **Menu items and prices:** the `MENU` array at the top of `js/main.js`. The default Coffee card is also written into `index.html` so it shows without JavaScript.
-- **Cocomax price:** the `[price]` tag in the Cocomax section of `index.html`.
+- **Menu items:** the `MENU` array (an item can take a price as a second value, `['Negroni', '$8']`) at the top of `js/main.js`. The default Coffee card is also written into `index.html` so it shows without JavaScript.
 - **Hours:** the badge logic is in `statusText()` in `js/main.js`; the footer text is in `index.html`.
 - **Photos:** replace the file in `img/`, add its widths to `WIDTHS` in `scripts/optimize-images.py`, then run `python3 scripts/optimize-images.py`.
 

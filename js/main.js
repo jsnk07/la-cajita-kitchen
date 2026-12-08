@@ -8,11 +8,11 @@ const MENU = [
   {
     name: 'Sunset',
     items: [
-      ['Aperol spritz', '$8'],
-      ['Negroni', '$8'],
-      ['Margarita classic', '$8'],
-      ['French wine by the glass', '$6'],
-      ['Zero proof, ask Vladi', '$5'],
+      ['Aperol spritz'],
+      ['Negroni'],
+      ['Margarita classic'],
+      ['French wine by the glass'],
+      ['Zero proof, ask Vladi'],
     ],
   },
 ];
