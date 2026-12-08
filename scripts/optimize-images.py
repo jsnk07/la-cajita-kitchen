@@ -16,7 +16,6 @@ WIDTHS = {
     "story-sunset-palmeras.jpg": [640, 1000],
     "story-brindis-cocomax.jpg": [800, 1600],
     "footer-terraza-atardecer.jpg": [800, 1600],
-    "express-surf.jpg": [800, 1400],
 }
 
 

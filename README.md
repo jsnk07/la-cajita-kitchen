@@ -46,10 +46,6 @@ docs/SPEC.md          design and implementation spec
 - **Liquid photos:** any `<img data-liquid>` is redrawn in WebGL. `data-caustic` sets the strength of the underwater light (default 0.16, same as the hero).
 - Everything interactive switches off with `prefers-reduced-motion`; without WebGL the plain photos show.
 
-## La Cajita Express photo
-
-Save the photo as `img/express-surf.jpg` and run `python3 scripts/optimize-images.py`. Until then the section shows a blue panel.
-
 ## Palette
 
 Only the logo's blue and white: `--blue #14287e`, `--blue-deep #0b1748`, `--blue-tint #5a6bbd`, `--blue-mist #eef0f9`, `--white`.

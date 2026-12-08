@@ -325,7 +325,7 @@ html.intro-running .hero *, html.intro-running .brand, html.intro-running .wnav 
 /* ---------- La Cajita Express ---------- */
 .express { padding: clamp(40px, 6vw, 100px) 0 clamp(80px, 10vw, 140px); }
 .express-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-.express-photo .window { aspect-ratio: 3 / 2; background: linear-gradient(160deg, var(--blue-tint), var(--blue)); }
+.express-photo .window { aspect-ratio: 1506 / 1002; } /* the photo's own proportions: nothing cropped */
 .express h2 { font-size: clamp(44px, 5vw, 72px); }
 .express h2 em { color: var(--blue-tint); }
 .express-info .eyebrow { margin-bottom: 14px; }
