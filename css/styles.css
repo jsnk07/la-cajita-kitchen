@@ -357,6 +357,29 @@ canvas.ocean { position: absolute; inset: 0; width: 100%; height: 100%; display:
 
 html.washing { overflow: hidden; }
 
+/* results, press and photos from the Semana Santa 2026 edition */
+.express-more { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 3vw, 40px); align-items: stretch; margin-top: clamp(56px, 7vw, 96px); }
+.express-results h3 { margin-top: 12px; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.12; max-width: 22ch; }
+.podium { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 26px 0 0; }
+.podium > div { padding: 22px 24px; border-radius: var(--radius-sm); }
+.podium dt { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.podium dd { margin-top: 8px; font-family: var(--display); font-size: clamp(30px, 3vw, 44px); line-height: 1.05; }
+.podium p { margin-top: 8px; font-size: 15px; color: var(--ink-soft); }
+.press {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+  padding: clamp(24px, 3vw, 36px); border-radius: var(--radius); text-decoration: none;
+  transition: transform .5s var(--spring), box-shadow .4s;
+}
+.press:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 30px 60px -24px rgb(var(--blue-rgb) / .4); }
+.press-title { font-family: var(--display); font-size: clamp(26px, 2.5vw, 36px); line-height: 1.15; }
+.press:hover .press-title { font-style: italic; }
+.press-cta { font-weight: 600; }
+.press-cta span { display: inline-block; transition: transform .4s var(--spring); }
+.press:hover .press-cta span { transform: translateX(6px); }
+.express-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: clamp(40px, 5vw, 64px); }
+.express-gallery .window { aspect-ratio: 1280 / 853; }
+.express-gallery .shot:nth-child(2) { margin-top: 40px; }
+
 /* ---------- Find us ---------- */
 .find { padding: 0 12px; }
 .find-window {
@@ -393,6 +416,7 @@ html.washing { overflow: hidden; }
   .story-top, .menu-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .menu-grid { gap: 32px; }
   .shot:nth-child(2) { margin-top: 32px; }
+  .express-more { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- Mobile ---------- */
@@ -431,6 +455,10 @@ html.washing { overflow: hidden; }
   .stand { padding-bottom: 64px; }
 
   .express-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .express-more { grid-template-columns: minmax(0, 1fr); }
+  .podium { grid-template-columns: minmax(0, 1fr); }
+  .express-gallery { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .express-gallery .shot:nth-child(2) { margin-top: 0; }
 
   .find { padding: 0 8px; }
   .find-window { padding: 96px 14px; border-radius: var(--radius); }
