@@ -212,7 +212,7 @@ html.intro-running .hero *, html.intro-running .topbar { animation-play-state: p
 }
 .hero-window > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; animation: settle 2.4s var(--ease) both; }
 .hero-window.has-ocean > img { display: none; }
-canvas.ocean { position: absolute; inset: 0; width: 100%; height: 100%; display: block; animation: settle 2.4s var(--ease) both; }
+canvas.ocean { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* a soft pool of shade behind the words so white type holds on a bright sky */
 .hero-window::after {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;

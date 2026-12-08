@@ -1,4 +1,7 @@
-// La Cajita Kitchen · entrance (about 2.3 seconds)
+// La Cajita Kitchen · entrance (about 2.4 seconds)
+// With the hero ocean available, the entrance is the hero's own sea: a big swell rises on the
+// horizon and breaks over the camera, its foam whites out the screen, the logo draws itself on
+// the white, then the water washes back to the calm ocean. Without it, the painted version below plays.
 // A painted shoreline seen from above, in the logo's blues: the swash rushes up the screen
 // behind a ragged white foam line, lacy foam drifting on the water. The foam fills the
 // screen with white, the logo draws itself on it, then the water washes back out and
@@ -12,7 +15,7 @@
 (() => {
   const root = document.documentElement;
 
-  function play({ word: label = 'La Cajita Kitchen', waterOnly = false, onCovered, onLeave, onDone, globalSkip = false } = {}) {
+  function play({ word: label = 'La Cajita Kitchen', waterOnly = false, ocean = false, onCovered, onLeave, onDone, globalSkip = false } = {}) {
     const canvas = document.createElement('canvas');
     const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
     if (!gl) return false;
@@ -180,7 +183,10 @@
     // ---------- timeline (seconds): rush, white, logo, backwash ----------
     const T = waterOnly
       ? { rush: 0.7, whiteFrom: 99, whiteTo: 0.72, logo: 99, back: 0.82, end: 1.5 }   // just the water: in and back out
-      : { rush: 0.75, whiteFrom: 0.5, whiteTo: 0.95, logo: 0.85, back: 1.65, end: 2.3 };
+      : ocean
+        ? { swell: 1.05, rush: 0, whiteFrom: 0, whiteTo: 1.05, logo: 1.1, back: 1.8, end: 2.45 } // hero sea breaks, then white
+        : { rush: 0.75, whiteFrom: 0.5, whiteTo: 0.95, logo: 0.85, back: 1.65, end: 2.3 };
+    if (ocean) canvas.style.visibility = 'hidden';
     let start = 0;
     let logoOn = false;
     let covered = false;
@@ -190,9 +196,15 @@
       if (!start) start = now;
       const t = (now - start) / 1000;
 
+      if (ocean) {
+        // the hero's own sea brings the wave; the white page takes over once its foam fills the screen
+        const sw = clamp(t / T.swell);
+        window.LCOcean.setSwell(t < T.swell ? sw * sw * (3 - 2 * sw) : 0);
+        if (t >= T.swell && canvas.style.visibility === 'hidden') canvas.style.visibility = '';
+      }
       gl.uniform1f(U.u_time, t * 1.6 + 3.0);
-      gl.uniform1f(U.u_front, easeOut(clamp(t / T.rush)));
-      gl.uniform1f(U.u_white, waterOnly ? 0 : easeInOut(clamp((t - T.whiteFrom) / (T.whiteTo - T.whiteFrom))));
+      gl.uniform1f(U.u_front, ocean ? 1 : easeOut(clamp(t / T.rush)));
+      gl.uniform1f(U.u_white, waterOnly ? 0 : ocean ? 1 : easeInOut(clamp((t - T.whiteFrom) / (T.whiteTo - T.whiteFrom))));
       const back = easeInOut(clamp((t - T.back) / (T.end - T.back)));
       gl.uniform1f(U.u_back, back);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -226,7 +238,7 @@
   // ---------- the entrance ----------
   if (!root.classList.contains('intro-running')) return;
   const done = () => root.classList.remove('intro-running');
-  const ok = play({ globalSkip: true, onLeave: done, onDone: done });
+  const ok = play({ ocean: !!window.LCOcean, globalSkip: true, onLeave: done, onDone: done });
   if (!ok) return done();
   root.classList.add('intro-mounted');
   try { sessionStorage.setItem('lck-intro', '1'); } catch (e) { /* private mode */ }

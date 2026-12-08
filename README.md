@@ -20,7 +20,7 @@ python3 -m http.server 8000
 ```
 index.html            page markup
 css/styles.css        tokens, sections, scroll-driven animation
-js/intro.js           entrance (about 2.3 s): a painted swash rushes up, foam fills the screen white, the logo draws in, the water washes back
+js/intro.js           entrance (about 2.4 s): the hero ocean sends a big wave at the camera, its foam fills the screen white, the logo draws in, the water washes back
 js/ocean.js           the hero: a live open ocean with sky, clouds and a camera that follows the cursor
 js/water.js           faint caustic light moving across the whole page, rippling under the cursor
 js/nav.js             header links (italic-serif hover), round menu button, side panel with a water edge

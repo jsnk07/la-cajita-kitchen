@@ -3,6 +3,8 @@
 // the water reflects, sun glints, and a camera that floats and drifts toward the cursor.
 // One fragment shader: a ray from the camera meets the sea plane, the surface normal comes
 // from a sum of sharp-crested swells, and the colour mixes deep water with the reflected sky.
+// For the entrance, window.LCOcean.setSwell(0..1) sends one big wave at the camera: it rises on
+// the horizon, rushes in (ray-marched so it can tower over the view) and its foam whites out the screen.
 
 (() => {
   const host = document.querySelector('[data-ocean]');
@@ -23,7 +25,7 @@
     precision mediump float;
     #endif
     uniform vec2 u_res, u_mouse;
-    uniform float u_time, u_still;
+    uniform float u_time, u_still, u_swell;
     varying vec2 v;
 
     float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -55,6 +57,17 @@
       return h;
     }
 
+    // the entrance wave: a steep-faced ridge that travels toward the camera
+    float bigShape(vec2 xz, float t) {
+      if (u_swell <= 0.) return 0.;
+      float zc = t * .9 + mix(70., -1.5, pow(u_swell, .65));
+      float d = xz.y - zc;
+      float s = d < 0. ? exp(-d * d / 5.) : exp(-d * d / 60.);      // steep face toward us, long back
+      return s * (.72 + .28 * sin(xz.x * .11 + t * .45));             // the crest rises and falls along its length
+    }
+    float bigAmp() { return mix(.3, 5.4, smoothstep(0., .75, u_swell)); }
+    float height(vec2 xz, float t) { return sea(xz, t) + bigAmp() * bigShape(xz, t); }
+
     vec3 skyCol(vec3 rd, float t) {
       vec3 horizon = vec3(.80, .88, .97);
       vec3 zenith = vec3(.20, .42, .78);
@@ -79,20 +92,35 @@
       // camera floats on the swell and turns a little toward the cursor
       vec3 ro = vec3(0., 2.4 + .22 * sin(t * .55) + .1 * sin(t * 1.3), t * .9);
       float yaw = u_mouse.x * .16 + .04 * sin(t * .21);
-      float pitch = -.06 + u_mouse.y * .05 + .015 * sin(t * .7);
+      float pitch = -.06 + u_mouse.y * .05 + .015 * sin(t * .7) + u_swell * .12;
       float roll = .02 * sin(t * .5);
       vec3 rd = normalize(vec3(uv.x + roll * uv.y, uv.y + pitch * 1.6, 1.7));
       rd.xz = mat2(cos(yaw), -sin(yaw), sin(yaw), cos(yaw)) * rd.xz;
 
       vec3 col;
       vec3 fogCol = vec3(.78, .86, .95);
-      if (rd.y < -0.001) {
-        float dist = (ro.y - .45) / -rd.y;
+      bool hit = rd.y < -0.001;
+      float dist = hit ? (ro.y - .45) / -rd.y : 0.;
+      if (u_swell > 0.) {
+        // march the ray so the big wave can rise above the horizon
+        float tt = .3;
+        hit = false;
+        for (int i = 0; i < 90; i++) {
+          vec3 q = ro + rd * tt;
+          float gap = q.y - height(q.xz, t);
+          if (gap < .02) { hit = true; break; }
+          tt += max(.05, gap * .5);
+          if (tt > 150.) break;
+        }
+        dist = tt;
+      }
+      float bsHit = 0.;
+      if (hit) {
         vec3 p = ro + rd * dist;
         float e = .02 + dist * .0025;
-        float h = sea(p.xz, t);
-        vec3 n = normalize(vec3(sea(p.xz - vec2(e, 0.), t) - sea(p.xz + vec2(e, 0.), t), 2. * e,
-                                sea(p.xz - vec2(0., e), t) - sea(p.xz + vec2(0., e), t)));
+        float h = height(p.xz, t);
+        vec3 n = normalize(vec3(height(p.xz - vec2(e, 0.), t) - height(p.xz + vec2(e, 0.), t), 2. * e,
+                                height(p.xz - vec2(0., e), t) - height(p.xz + vec2(0., e), t)));
         // fine ripples fade with distance
         n = normalize(n + vec3(fbm(p.xz * 3. + t * .4) - .5, 0., fbm(p.xz * 3. - t * .4 + 9.) - .5) * .25 / (1. + dist * .08));
 
@@ -105,15 +133,24 @@
         vec3 sun = normalize(vec3(.25, .32, 1.));
         col += vec3(1.) * pow(max(dot(reflect(rd, n), sun), 0.), 90.) * .9;
         col = mix(col, vec3(.95, .97, 1.), smoothstep(1.02, 1.25, h) * .45);   // foam on the crests
-        col = mix(col, fogCol, smoothstep(0., 1., 1. - exp(-dist * .018)));   // haze to the horizon
+        float bs = bigShape(p.xz, t);
+        bsHit = bs;
+        // light through the thin face of the big wave, then whitewater only along its lip
+        col = mix(col, vec3(.10, .42, .66), smoothstep(.25, .85, bs) * (1. - fres) * .55);
+        col = mix(col, vec3(.97, .98, 1.), smoothstep(.8, .99, bs) * smoothstep(.45, .85, u_swell) * (.5 + .5 * fbm(p.xz * 1.8 + t * 1.5)));
+        col = mix(col, fogCol, smoothstep(0., 1., 1. - exp(-dist * .018)) * (1. - .85 * smoothstep(.15, .5, bs)));   // haze to the horizon, not on the big wave
       } else {
         col = skyCol(rd, t);
       }
-      col = mix(col, fogCol, exp(-abs(rd.y) * 22.) * .55);                     // soft horizon band
+      col = mix(col, fogCol, exp(-abs(rd.y) * 22.) * .55 * (1. - smoothstep(.1, .45, bsHit)));   // soft horizon band (not over the big wave)
 
       // cinematic finish: vignette and grain
       col *= 1. - .22 * dot(v * .7, v * .7);
       col += (hash(gl_FragCoord.xy + fract(t) * 91.) - .5) * .035;
+      // the wave breaks over the camera: foam fills the screen
+      float wash = smoothstep(.88, 1., u_swell);
+      col = mix(col, vec3(1.), wash * (.75 + .25 * fbm(v * 4. + t * 3.)));
+      col = mix(col, vec3(1.), smoothstep(.97, 1., u_swell));
       gl_FragColor = vec4(col, 1.);
     }`;
 
@@ -130,7 +167,7 @@
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = {};
-  ['u_res', 'u_mouse', 'u_time', 'u_still'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
+  ['u_res', 'u_mouse', 'u_time', 'u_still', 'u_swell'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coarse = matchMedia('(pointer: coarse)').matches;
@@ -151,6 +188,9 @@
   let visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(host);
 
+  let swell = 0;
+  window.LCOcean = { setSwell: (x) => { swell = Math.max(0, Math.min(1, x)); } };
+
   const t0 = performance.now();
   function frame(now) {
     requestAnimationFrame(frame);
@@ -158,6 +198,7 @@
     mx += (tx - mx) * 0.03;
     my += (ty - my) * 0.03;
     gl.uniform2f(U.u_mouse, mx, my);
+    gl.uniform1f(U.u_swell, swell);
     gl.uniform1f(U.u_time, reduce ? 12 : 12 + (now - t0) / 1000);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
