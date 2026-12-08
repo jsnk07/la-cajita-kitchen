@@ -335,8 +335,7 @@ html.intro-running .hero *, html.intro-running .brand, html.intro-running .wnav 
 .express-quote footer { margin-top: 6px; font-size: 14px; color: var(--ink-soft); }
 .express:focus-within h2:focus { outline: none; }
 
-/* the ride: a surfer carries you to the Express section */
-.ride { position: fixed; inset: 0; z-index: 60; width: 100%; height: 100%; pointer-events: none; }
+html.washing { overflow: hidden; }
 
 /* ---------- Find us ---------- */
 .find { padding: 0 12px; }

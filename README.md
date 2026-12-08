@@ -24,7 +24,7 @@ js/intro.js           entrance (about 2.3 s): a painted swash rushes up, foam fi
 js/water.js           faint caustic light moving across the whole page
 js/water-nav.js       liquid-glass nav with a flowing water drop, numbered tide menu
 js/liquid.js          WebGL photos that bend, ripple and catch underwater light
-js/express-ride.js    a surfer on a wave carries you to the La Cajita Express section
+js/express-wash.js    the entrance wash replays when you click or scroll to La Cajita Express
 js/main.js            open/closed badge (El Salvador time) and the menu tabs
 img/                  source photos and logo.svg (traced from the official logo)
 img/webp/             optimized WebP exports used by the page
