@@ -43,7 +43,7 @@ function updateStatus() {
   if (el) el.textContent = statusText(elSalvadorNow());
 }
 
-// ---------- Menu boards ----------
+// ---------- Menu tabs ----------
 function initMenu() {
   const boards = [...document.querySelectorAll('[data-board]')];
   const card = document.querySelector('[data-card]');

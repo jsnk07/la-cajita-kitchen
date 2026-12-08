@@ -24,8 +24,7 @@ js/intro.js           entrance: a wave breaks, foam floods the screen, the logo 
 js/water.js           faint caustic light moving across the whole page
 js/water-nav.js       liquid-glass nav with a flowing water drop, numbered tide menu
 js/liquid.js          WebGL photos that bend, ripple and catch underwater light
-js/bubbles.js         rising bubbles that react to the cursor, clicks and scroll
-js/main.js            open/closed badge (El Salvador time) and the surfboard menu
+js/main.js            open/closed badge (El Salvador time) and the menu tabs
 img/                  source photos and logo.svg (traced from the official logo)
 img/webp/             optimized WebP exports used by the page
 img/extras/           alternate photos, not used
@@ -44,7 +43,6 @@ docs/SPEC.md          design and implementation spec
 
 - **Intro:** plays once per browser session. Add `?intro` to the URL to replay it. Click, tap, scroll or press a key to skip.
 - **Liquid photos:** any `<img data-liquid>` is redrawn in WebGL. `data-caustic="0.2"` sets the strength of the underwater light (default 0.08).
-- **Bubbles:** density, sizes and cursor reach are at the top of `js/bubbles.js`.
 - Everything interactive switches off with `prefers-reduced-motion`; without WebGL the plain photos show.
 
 ## Palette
