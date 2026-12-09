@@ -108,22 +108,6 @@ function initMenu() {
   document.fonts?.ready.then(moveDrop);
 }
 
-// ---------- 3D tilt (Max with the Cocomax) ----------
-function initTilt() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('[data-tilt]').forEach((el) => {
-    const zone = el.parentElement;
-    zone.addEventListener('pointermove', (e) => {
-      const r = zone.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      el.style.setProperty('--ry', `${x * 16}deg`);
-      el.style.setProperty('--rx', `${-y * 12}deg`);
-    });
-    zone.addEventListener('pointerleave', () => { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
-  });
-}
-
 // ---------- Kitchen photo strip: an endless loop ----------
 // The six photos are repeated on both sides (copies hidden from screen readers). Whenever the strip
 // settles near either end, it jumps by exactly one set, so it lands on the same photo and never runs out.
@@ -191,5 +175,4 @@ updateStatus();
 setInterval(updateStatus, 60_000);
 initMenu();
 initReveal();
-initTilt();
 initKitchen();

@@ -14,8 +14,7 @@ Una sola página (one-pager), en inglés, con 5 bloques: **Hero → Story → Me
 | `hero-ola-surfers.jpg` | Hero, foto a pantalla completa | 1120×1090 | `object-position: 50% 60%`. Conviene conseguir una versión de mayor resolución (≥2400 px) para desktop |
 | `story-terraza-techo-palma.jpg` | Mosaico Story, tile grande (t-a) | 952×1269 | Caption: "Lunch under the palm roof" |
 | `story-sunset-palmeras.jpg` | Mosaico Story, tile superior derecho (t-b) | 1000×1333 | Caption: "Sunset, every night" |
-| `story-brindis-cocomax.jpg` | Mosaico Story, tile inferior derecho (t-c) | 1600×900 | Caption: "All company welcome" |
-| `cocomax-recorte.png` | Sección Cocomax, recorte en relieve | 521×610, PNG transparente | Recorte automático, tiene artefactos en los bordes. **Pendiente:** foto limpia del dueño sosteniendo el Cocomax |
+| `story-brindis-cocomax.jpg` | Sección Cocomax, foto completa sin recortar | 1600×900 | Brindis con tres Cocomax en la terraza |
 | `footer-terraza-atardecer.jpg` | Footer, foto de fondo a todo ancho | 1600×1200 | Con overlay navy |
 | `logo-animado.svg` | Header (68 px) y footer (150 px) | SVG | Incluye la animación (sol que se llena, palmera que se mece, olas). Usa `currentColor` para el trazo |
 | `extras/sunset-playa-zonte.jpg`, `extras/sunset-sol-rojo.jpg` | No se usan en la versión final | | Fotos alternas que se probaron para el hero/story |
@@ -148,7 +147,6 @@ Focus visible: `outline: 3px solid var(--focus); outline-offset: 4px`.
 
 ## 6. Pendientes
 - [ ] Precio del Cocomax (tag `[price]`) y precios de Crepes, Burgers, Coffee, Bowls.
-- [ ] Foto limpia del dueño sosteniendo el Cocomax para el recorte.
 - [ ] Hero en mayor resolución.
 - [ ] Nueva dirección para el tratamiento de fotos de Story (reemplazar el fade).
 - [ ] Sección "In the press" con los recortes de periódico reales (se habló, no está en el board actual).

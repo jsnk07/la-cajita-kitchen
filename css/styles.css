@@ -285,6 +285,7 @@ canvas.ocean { position: absolute; inset: 0; width: 100%; height: 100%; display:
 .m-wide { grid-column: span 2; grid-row: span 2; }
 .m-tall { grid-row: span 2; }
 .m-wide2 { grid-column: span 2; }
+.m-pair { grid-column: span 2; grid-row: span 2; }
 .tile figcaption {
   position: absolute; z-index: 2; left: 14px; bottom: 14px; margin: 0;
   padding: 8px 16px; border-radius: 999px;
@@ -355,31 +356,13 @@ canvas.ocean { position: absolute; inset: 0; width: 100%; height: 100%; display:
 @keyframes inA { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes inB { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-/* ---------- Cocomax: a full-height feature, Max behind a frosted bar counter ---------- */
-.coco { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: clamp(110px, 12vh, 160px) 0 0; overflow: clip; }
-.coco-grid { width: 100%; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
-.coco-photo { position: relative; perspective: 1000px; margin: 0; }
-/* the counter: a glass slab across the whole screen that Max stands behind */
-.coco-photo::after {
-  content: ""; position: absolute; z-index: 2; left: -100vw; right: -100vw; bottom: 0; height: clamp(70px, 11vh, 120px);
-  background: linear-gradient(to bottom, rgb(255 255 255 / .62), rgb(255 255 255 / .82));
-  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
-  border-top: 1px solid rgb(255 255 255 / .95);
-  box-shadow: 0 -1px 0 rgb(var(--blue-rgb) / .1), 0 -24px 40px -28px rgb(var(--deep-rgb) / .35);
-}
-.stand {
-  --rx: 0deg; --ry: 0deg;
-  position: relative; z-index: 3; display: flex; justify-content: center;
-  padding-bottom: clamp(70px, 11vh, 120px);            /* Max and the cup rest on the counter's top edge */
-  transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; transform-origin: 50% 100%;
-  transition: transform .6s var(--ease);
-}
-.stand img {
-  display: block; height: clamp(380px, 76vh, 800px); width: auto; max-width: 100%; object-fit: contain; object-position: 50% 100%;
-  transform: translateZ(40px);
-  filter: drop-shadow(0 2px 2px rgb(var(--deep-rgb) / .2)) drop-shadow(0 30px 40px rgb(var(--deep-rgb) / .25));
-}
-.coco-info { position: relative; z-index: 3; align-self: center; padding-bottom: clamp(70px, 11vh, 120px); }
+/* ---------- Cocomax: a full-height feature, the toast photo shown whole ---------- */
+.coco { position: relative; min-height: 100svh; display: flex; align-items: center; padding: clamp(110px, 12vh, 160px) 0 clamp(60px, 8vh, 100px); overflow: clip; }
+.coco .wrap { max-width: 1440px; }
+.coco-grid { width: 100%; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(28px, 4.5vw, 72px); align-items: center; }
+.coco-photo { position: relative; margin: 0; }
+.coco-photo .window { aspect-ratio: 1600 / 900; } /* the photo's own proportions: nothing cropped */
+.coco-info { position: relative; z-index: 3; }
 .coco h2 { font-size: clamp(64px, 8vw, 132px); line-height: .92; }
 .coco-info .eyebrow { margin-bottom: 18px; }
 .coco-mix { list-style: none; padding: 0; margin: 30px 0 0; border-top: 1px solid var(--line); }
@@ -467,6 +450,7 @@ html.washing { overflow: hidden; }
   .express-more { grid-template-columns: minmax(0, 1fr); }
   .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 30vw, 240px); }
   .m-wide2 { grid-column: span 2; }
+  .m-pair { grid-column: span 1; grid-row: span 1; }
 }
 
 /* ---------- Mobile ---------- */
@@ -494,15 +478,11 @@ html.washing { overflow: hidden; }
   .tab { flex: 1 1 auto; min-width: 0; padding: 0 6px; font-size: 14px; }
   .card { padding: 22px 10px 0; }
 
-  .coco { min-height: 0; padding-top: 90px; }
+  .coco { min-height: 0; padding: 90px 0 60px; }
   .coco-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .coco-info { order: -1; padding-bottom: 28px; }
   .coco h2 { font-size: 64px; }
   .coco-mix li { font-size: 26px; padding: 11px 0; }
-  .stand img { height: auto; width: 100%; }
-  .coco-photo::after, .stand { --counter: 64px; }
-  .coco-photo::after { height: 64px; }
-  .stand { padding-bottom: 64px; }
 
   .express-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .express-more { grid-template-columns: minmax(0, 1fr); }

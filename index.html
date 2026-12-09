@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/webp/hero-ola-surfers-1120.webp" imagesrcset="img/webp/hero-ola-surfers-640.webp 640w, img/webp/hero-ola-surfers-1120.webp 1120w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=202612082249">
+  <link rel="stylesheet" href="css/styles.css?v=202612082256">
   <script>
     // Play the wave intro on every page load (skippable).
     (function () {
@@ -32,15 +32,15 @@
       } catch (e) {}
     })();
   </script>
-  <script src="js/vendor/lenis.min.js?v=202612082249" defer></script>
-  <script src="js/ocean.js?v=202612082249" defer></script>
-  <script src="js/intro.js?v=202612082249" defer></script>
-  <script src="js/water.js?v=202612082249" defer></script>
-  <script src="js/nav.js?v=202612082249" defer></script>
-  <script src="js/liquid.js?v=202612082249" defer></script>
-  <script src="js/express-wash.js?v=202612082249" defer></script>
-  <script src="js/scroll.js?v=202612082249" defer></script>
-  <script src="js/main.js?v=202612082249" defer></script>
+  <script src="js/vendor/lenis.min.js?v=202612082256" defer></script>
+  <script src="js/ocean.js?v=202612082256" defer></script>
+  <script src="js/intro.js?v=202612082256" defer></script>
+  <script src="js/water.js?v=202612082256" defer></script>
+  <script src="js/nav.js?v=202612082256" defer></script>
+  <script src="js/liquid.js?v=202612082256" defer></script>
+  <script src="js/express-wash.js?v=202612082256" defer></script>
+  <script src="js/scroll.js?v=202612082256" defer></script>
+  <script src="js/main.js?v=202612082256" defer></script>
 </head>
 <body>
 <a class="skip" href="#story">Skip to content</a>
@@ -128,16 +128,13 @@
           <figure class="tile m-tall rv" data-bend>
             <div class="window"><img loading="lazy" decoding="async" data-liquid src="img/place-sunset-silhouettes.jpg" width="828" height="1525" alt="Guests on bar stools watching a pink sunset over the sea"></div>
           </figure>
-          <figure class="tile m-sq rv" data-bend>
+          <figure class="tile m-pair rv" data-bend>
             <div class="window"><img loading="lazy" decoding="async" data-liquid src="img/place-day-terrace.jpg" width="1002" height="1002" alt="The terrace by day: wooden tables, woven chairs, striped umbrellas and palms"></div>
             <figcaption>Lunch under the palm roof</figcaption>
           </figure>
-          <figure class="tile m-sq rv" data-bend>
+          <figure class="tile m-pair rv" data-bend>
             <div class="window"><img loading="lazy" decoding="async" data-liquid src="img/place-sunset-bar.jpg" width="675" height="724" alt="Friends at the bar rail facing the sea at sunset under string lights"></div>
             <figcaption>Sunset, every night</figcaption>
-          </figure>
-          <figure class="tile m-wide2 rv" data-bend>
-            <div class="window"><img loading="lazy" decoding="async" data-liquid src="img/webp/story-brindis-cocomax-1600.webp" width="1600" height="900" alt="Three guests toasting with Cocomax on the terrace"></div>
           </figure>
         </div>
       </div>
@@ -194,13 +191,15 @@
       </div>
     </section>
 
-    <!-- Cocomax: Max behind the bar, full height -->
+    <!-- Cocomax: three Cocomax and a toast on the terrace, full height -->
     <section class="coco" id="cocomax" data-nav-theme="light">
       <div class="wrap coco-grid">
-        <figure class="coco-photo rv">
-          <div class="stand" data-tilt>
-            <img loading="lazy" decoding="async" src="img/max-cocomax.png" width="521" height="527" alt="Max adding the straw to a Cocomax at the bar">
-          </div>
+        <figure class="coco-photo rv" data-bend>
+          <div class="window"><img loading="lazy" decoding="async" data-liquid
+            src="img/webp/story-brindis-cocomax-1600.webp"
+            srcset="img/webp/story-brindis-cocomax-800.webp 800w, img/webp/story-brindis-cocomax-1600.webp 1600w"
+            sizes="(max-width: 45rem) 100vw, 62vw" width="1600" height="900"
+            alt="Three guests toasting with Cocomax on the terrace under the palm roof"></div>
         </figure>
         <div class="coco-info rv" data-bend>
           <p class="eyebrow">At the bar</p>

@@ -60,4 +60,4 @@ Only the logo's blue and white: `--blue #14287e`, `--blue-deep #0b1748`, `--blue
 
 - Scroll animations use CSS `animation-timeline` (Chrome, Edge, Safari 26+). Browsers without it show every section in its final state.
 - `prefers-reduced-motion: reduce` turns all animation off.
-- Open items (prices, Cocomax cutout photo, higher-res hero, Story photo treatment, press section) are listed in `docs/SPEC.md`, section 6.
+- Open items (higher-res hero, Story photo treatment, press section) are listed in `docs/SPEC.md`, section 6.
