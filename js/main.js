@@ -124,13 +124,50 @@ function initTilt() {
   });
 }
 
-// ---------- Kitchen photo strip ----------
+// ---------- Kitchen photo strip: an endless loop ----------
+// The six photos are repeated on both sides (copies hidden from screen readers). Whenever the strip
+// settles near either end, it jumps by exactly one set, so it lands on the same photo and never runs out.
 function initKitchen() {
   const row = document.querySelector('.kitchen-row');
   if (!row) return;
+  const originals = [...row.children];
+  if (!originals.length) return;
+  const copy = () => originals.map((f) => {
+    const c = f.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.inert = true;
+    c.querySelectorAll('img').forEach((im) => { im.alt = ''; });
+    return c;
+  });
+  row.prepend(...copy());
+  row.append(...copy());
+
+  const setWidth = () => originals[0].offsetLeft - row.children[0].offsetLeft;
+  const jump = (dx) => {
+    row.style.scrollSnapType = 'none';
+    row.scrollLeft += dx;
+    requestAnimationFrame(() => { row.style.scrollSnapType = ''; });
+  };
+  const wrap = () => {
+    const w = setWidth();
+    if (!w) return;
+    if (row.scrollLeft < w * 0.5) jump(w);
+    else if (row.scrollLeft > w * 1.5) jump(-w);
+  };
+  // start on the real set
+  const start = () => { row.style.scrollSnapType = 'none'; row.scrollLeft = setWidth(); requestAnimationFrame(() => { row.style.scrollSnapType = ''; }); };
+  start();
+  addEventListener('load', start, { once: true });
+  addEventListener('resize', () => { const w = setWidth(); row.scrollLeft = w + (row.scrollLeft % w); });
+
+  let settle = 0;
+  row.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(wrap, 140); }, { passive: true });
+  row.addEventListener('scrollend', wrap);
+
+  const step = () => (originals[1]?.offsetLeft ?? 0) - originals[0].offsetLeft || 300;
   document.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => {
-    const step = row.querySelector('figure')?.getBoundingClientRect().width || 300;
-    row.scrollBy({ left: Number(b.dataset.k) * (step + 20), behavior: 'smooth' });
+    wrap();
+    row.scrollBy({ left: Number(b.dataset.k) * step(), behavior: 'smooth' });
   }));
   row.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
