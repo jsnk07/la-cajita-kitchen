@@ -108,6 +108,47 @@ function initMenu() {
   document.fonts?.ready.then(moveDrop);
 }
 
+// ---------- Cocomax poster: pans from the logo down to Max as the section scrolls ----------
+function initCocoPoster() {
+  const sec = document.querySelector('.coco');
+  const img = sec?.querySelector('.coco-bg');
+  if (!img) return;
+  const portrait = matchMedia('(max-aspect-ratio: 9/10)');
+  const W = 1422, H = 2048, FOCUS_X = 0.6;
+  let queued = false, pan = 0;
+  function layout() {
+    if (portrait.matches) { sec.style.height = ''; img.style.width = ''; img.style.transform = ''; sec.dataset.navTheme = 'light'; return; }
+    const vw = innerWidth, vh = innerHeight;
+    const s = Math.max(vw / W, vh / H);
+    img.style.width = `${W * s}px`;
+    pan = Math.max(0, Math.min(H * s - vh, 800 * s)); // stop once Max and the Cocomax are in view
+    sec.style.height = `${vh + pan * 1.15}px`;
+    update();
+  }
+  function update() {
+    queued = false;
+    if (portrait.matches) return;
+    const vw = innerWidth, vh = innerHeight;
+    const s = Math.max(vw / W, vh / H);
+    const r = sec.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+    const ox = -(W * s - vw) * FOCUS_X, oy = -pan * p;
+    img.style.transform = `translate3d(${ox}px, ${oy}px, 0)`;
+    // what sits under the header right now: sky and sand are light, the sea is dark
+    const y = (44 - oy) / s;
+    const theme = y > 640 && y < 1130 ? 'dark' : 'light';
+    sec.dataset.navTheme = theme;
+    const root = document.documentElement;
+    if (r.top <= 44 && r.bottom > 44 && !root.classList.contains('menu-open')) root.dataset.navTheme = theme;
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', layout);
+  portrait.addEventListener('change', layout);
+  img.complete ? layout() : img.addEventListener('load', layout, { once: true });
+  layout();
+}
+
 // ---------- Kitchen photo strip: an endless loop ----------
 // The six photos are repeated on both sides (copies hidden from screen readers). Whenever the strip
 // settles near either end, it jumps by exactly one set, so it lands on the same photo and never runs out.
@@ -176,3 +217,4 @@ setInterval(updateStatus, 60_000);
 initMenu();
 initReveal();
 initKitchen();
+initCocoPoster();

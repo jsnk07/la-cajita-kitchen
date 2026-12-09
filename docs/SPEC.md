@@ -14,10 +14,11 @@ Una sola página (one-pager), en inglés, con 5 bloques: **Hero → Story → Me
 | `hero-ola-surfers.jpg` | Hero, foto a pantalla completa | 1120×1090 | `object-position: 50% 60%`. Conviene conseguir una versión de mayor resolución (≥2400 px) para desktop |
 | `story-terraza-techo-palma.jpg` | Mosaico Story, tile grande (t-a) | 952×1269 | Caption: "Lunch under the palm roof" |
 | `story-sunset-palmeras.jpg` | Mosaico Story, tile superior derecho (t-b) | 1000×1333 | Caption: "Sunset, every night" |
-| `story-brindis-cocomax.jpg` | Sección Cocomax, foto completa sin recortar | 1600×900 | Brindis con tres Cocomax en la terraza |
+| `story-brindis-cocomax.jpg` | Sin uso por ahora | 1600×900 | Brindis con tres Cocomax en la terraza |
 | `footer-terraza-atardecer.jpg` | Footer, foto de fondo a todo ancho | 1600×1200 | Con overlay navy |
 | `logo-animado.svg` | Header (68 px) y footer (150 px) | SVG | Incluye la animación (sol que se llena, palmera que se mece, olas). Usa `currentColor` para el trazo |
 | `extras/sunset-playa-zonte.jpg`, `extras/sunset-sol-rojo.jpg` | No se usan en la versión final | | Fotos alternas que se probaron para el hero/story |
+| `cocomax-poster.jpg` (+ `-900`) | Fondo de la sección Cocomax; se desplaza del logo hasta Max y el Cocomax al hacer scroll | 1422×2048 | Póster "Taste the freedom", sin el usuario de X de la esquina |
 | `og-logo.jpg` | Miniatura al compartir el enlace (og:image / twitter:image) | 1200×630 | Logo azul (trazo engrosado) en disco blanco sobre el océano del hero, render a resolución completa |
 
 Recomendación de build: exportar a WebP/AVIF con `srcset` (p. ej. 640/1024/1600/2400) y `loading="lazy"` en todo menos el hero (`fetchpriority="high"`).
