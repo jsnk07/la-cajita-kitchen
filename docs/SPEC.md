@@ -18,6 +18,7 @@ Una sola página (one-pager), en inglés, con 5 bloques: **Hero → Story → Me
 | `footer-terraza-atardecer.jpg` | Footer, foto de fondo a todo ancho | 1600×1200 | Con overlay navy |
 | `logo-animado.svg` | Header (68 px) y footer (150 px) | SVG | Incluye la animación (sol que se llena, palmera que se mece, olas). Usa `currentColor` para el trazo |
 | `extras/sunset-playa-zonte.jpg`, `extras/sunset-sol-rojo.jpg` | No se usan en la versión final | | Fotos alternas que se probaron para el hero/story |
+| `og-cover.jpg` | Miniatura al compartir el enlace (og:image / twitter:image) | 1200×630 | Logo azul en disco de vidrio sobre el océano del hero |
 
 Recomendación de build: exportar a WebP/AVIF con `srcset` (p. ej. 640/1024/1600/2400) y `loading="lazy"` en todo menos el hero (`fetchpriority="high"`).
 
