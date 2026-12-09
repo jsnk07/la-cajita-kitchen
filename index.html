@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/webp/hero-ola-surfers-1120.webp" imagesrcset="img/webp/hero-ola-surfers-640.webp 640w, img/webp/hero-ola-surfers-1120.webp 1120w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=202612082256">
+  <link rel="stylesheet" href="css/styles.css?v=202612082300">
   <script>
     // Play the wave intro on every page load (skippable).
     (function () {
@@ -32,15 +32,15 @@
       } catch (e) {}
     })();
   </script>
-  <script src="js/vendor/lenis.min.js?v=202612082256" defer></script>
-  <script src="js/ocean.js?v=202612082256" defer></script>
-  <script src="js/intro.js?v=202612082256" defer></script>
-  <script src="js/water.js?v=202612082256" defer></script>
-  <script src="js/nav.js?v=202612082256" defer></script>
-  <script src="js/liquid.js?v=202612082256" defer></script>
-  <script src="js/express-wash.js?v=202612082256" defer></script>
-  <script src="js/scroll.js?v=202612082256" defer></script>
-  <script src="js/main.js?v=202612082256" defer></script>
+  <script src="js/vendor/lenis.min.js?v=202612082300" defer></script>
+  <script src="js/ocean.js?v=202612082300" defer></script>
+  <script src="js/intro.js?v=202612082300" defer></script>
+  <script src="js/water.js?v=202612082300" defer></script>
+  <script src="js/nav.js?v=202612082300" defer></script>
+  <script src="js/liquid.js?v=202612082300" defer></script>
+  <script src="js/express-wash.js?v=202612082300" defer></script>
+  <script src="js/scroll.js?v=202612082300" defer></script>
+  <script src="js/main.js?v=202612082300" defer></script>
 </head>
 <body>
 <a class="skip" href="#story">Skip to content</a>
@@ -144,9 +144,19 @@
     <section class="menu" id="menu" data-nav-theme="light">
       <div class="wrap menu-grid">
         <div class="menu-head rv" data-bend>
-          <h2>The menu</h2>
-          <p>Crepes, burgers, coffee, bowls and sunset drinks.</p>
-          <p class="fine">A 10% gratuity is added to all bills. Burgers can sell out at the lunch peak.</p>
+          <div class="menu-intro">
+            <h2>The menu</h2>
+            <p>Crepes, burgers, coffee, bowls and sunset drinks.</p>
+          </div>
+          <div class="menu-hours">
+            <p class="menu-status"><span class="dot" aria-hidden="true"></span><span data-status>Open Tuesday to Sunday, 11am to 9pm</span></p>
+            <dl>
+              <div><dt>Kitchen</dt><dd>Tuesday to Sunday, 11am to 9pm</dd></div>
+              <div><dt>Sunset happy hour</dt><dd>5 to 6pm</dd></div>
+            </dl>
+            <p class="fine">A 10% gratuity is added to all bills. Burgers can sell out at the lunch peak.</p>
+            <a class="btn" href="#find">How to find us</a>
+          </div>
         </div>
         <div class="glass menu-panel rv" data-bend>
           <div class="tabs" role="group" aria-label="Menu categories">

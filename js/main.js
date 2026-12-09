@@ -48,8 +48,8 @@ function statusText({ day, hour }) {
 }
 
 function updateStatus() {
-  const el = document.querySelector('[data-status]');
-  if (el) el.textContent = statusText(elSalvadorNow());
+  const text = statusText(elSalvadorNow());
+  document.querySelectorAll('[data-status]').forEach((el) => { el.textContent = text; });
 }
 
 // ---------- Menu tabs ----------
