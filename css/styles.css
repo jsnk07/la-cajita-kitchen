@@ -454,6 +454,16 @@ html.washing { overflow: hidden; }
 .foot .note { max-width: 54ch; color: var(--ink-soft); font-size: 15px; }
 .foot .sign { font-size: 14px; font-weight: 500; }
 
+/* Firma jsnk07 */
+.jjb { display: inline-flex; color: inherit; opacity: .18; transition: opacity .4s ease; }
+.jjb:hover, .jjb:focus-visible { opacity: .9; }
+.jjb.jjb-ready .jjb-d { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.jjb.jjb-ready.jjb-drawn .jjb-d { animation: jjb-draw .7s ease-out var(--t, 0s) forwards; }
+@keyframes jjb-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .jjb.jjb-ready .jjb-d { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; animation: none !important; }
+}
+
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
