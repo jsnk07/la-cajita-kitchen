@@ -277,6 +277,23 @@ canvas.ocean { position: absolute; inset: 0; width: 100%; height: 100%; display:
 .shot figcaption { margin-top: 14px; font-family: var(--display); font-size: 24px; line-height: 1.2; }
 .shot:nth-child(2) { margin-top: 48px; }
 
+/* ---------- The place: photo mosaic ---------- */
+.mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(170px, 17vw, 250px); gap: 16px; }
+.tile { position: relative; margin: 0; }
+.tile .window { aspect-ratio: auto; height: 100%; }
+.tile:hover .window img { scale: 1.04; }
+.m-wide { grid-column: span 2; grid-row: span 2; }
+.m-tall { grid-row: span 2; }
+.m-wide2 { grid-column: span 2; }
+.tile figcaption {
+  position: absolute; z-index: 2; left: 14px; bottom: 14px; margin: 0;
+  padding: 8px 16px; border-radius: 999px;
+  font-family: var(--display); font-size: clamp(17px, 1.5vw, 22px); line-height: 1.2; color: var(--blue);
+  background: rgb(255 255 255 / .8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.mosaic .rv:nth-child(2) { transition-delay: .06s; } .mosaic .rv:nth-child(3) { transition-delay: .12s; }
+.mosaic .rv:nth-child(4) { transition-delay: .18s; } .mosaic .rv:nth-child(5) { transition-delay: .24s; } .mosaic .rv:nth-child(6) { transition-delay: .3s; }
+
 /* ---------- Menu ---------- */
 .menu { padding: clamp(40px, 6vw, 80px) 0; }
 .menu-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 56px; align-items: start; }
@@ -293,7 +310,38 @@ canvas.ocean { position: absolute; inset: 0; width: 100%; height: 100%; display:
   font-weight: 500; color: var(--blue); transition: color .35s;
 }
 .tab[aria-pressed="true"] { color: var(--white); }
+.menu-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; margin-top: 14px; align-items: start; }
+.menu-photo { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-sm); background: var(--blue-mist); }
+.menu-photo img { width: 100%; height: 100%; object-fit: cover; transition: opacity .25s ease, scale .6s var(--ease); }
+.menu-photo img.out { opacity: 0; scale: 1.04; }
 .card { padding: 26px 18px 0; }
+.menu-body .card { padding: 8px 6px 0; }
+
+/* From the kitchen: a row of dish photos to swipe through */
+.kitchen { margin-top: clamp(56px, 7vw, 96px); }
+.kitchen-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.kitchen h3 { font-size: clamp(36px, 4vw, 56px); }
+.kitchen-nav { display: flex; gap: 10px; }
+.round {
+  width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgb(var(--blue-rgb) / .18); cursor: pointer;
+  background: rgb(255 255 255 / .7); color: var(--blue); font-size: 18px;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: transform .4s var(--spring), background-color .3s, color .3s;
+}
+.round:hover { background: var(--blue); color: var(--white); transform: scale(1.06); }
+.kitchen-row {
+  display: flex; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding: 0 var(--edge); padding: 24px var(--edge) 12px;
+  scrollbar-width: none;
+}
+.kitchen-row::-webkit-scrollbar { display: none; }
+.kitchen-row:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.kitchen-row figure {
+  flex: 0 0 clamp(240px, 26vw, 360px); margin: 0; aspect-ratio: 3 / 4; overflow: hidden; scroll-snap-align: start;
+  border-radius: var(--radius); background: var(--blue-mist);
+  box-shadow: 0 24px 50px -30px rgb(var(--blue-rgb) / .5);
+}
+.kitchen-row img { width: 100%; height: 100%; object-fit: cover; transition: scale 1s var(--ease); }
+.kitchen-row figure:hover img { scale: 1.05; }
 .card h3 { font-size: 40px; }
 .card ul { list-style: none; padding: 0; margin-top: 14px; }
 .card li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 2px; border-bottom: 1px solid var(--line); }
@@ -417,6 +465,8 @@ html.washing { overflow: hidden; }
   .menu-grid { gap: 32px; }
   .shot:nth-child(2) { margin-top: 32px; }
   .express-more { grid-template-columns: minmax(0, 1fr); }
+  .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 30vw, 240px); }
+  .m-wide2 { grid-column: span 2; }
 }
 
 /* ---------- Mobile ---------- */
@@ -456,6 +506,12 @@ html.washing { overflow: hidden; }
 
   .express-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .express-more { grid-template-columns: minmax(0, 1fr); }
+  .mosaic { gap: 10px; grid-auto-rows: 150px; }
+  .tile figcaption { left: 10px; bottom: 10px; padding: 6px 12px; font-size: 15px; }
+  .menu-body { grid-template-columns: minmax(0, 1fr); }
+  .menu-photo { aspect-ratio: 4 / 3; }
+  .kitchen-row { gap: 12px; }
+  .kitchen-row figure { flex-basis: 72vw; }
   .podium { grid-template-columns: minmax(0, 1fr); }
   .express-gallery { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .express-gallery .shot:nth-child(2) { margin-top: 0; }

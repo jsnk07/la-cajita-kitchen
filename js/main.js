@@ -1,5 +1,14 @@
 // La Cajita Kitchen · status badge, menu tabs and reveal-on-scroll
 
+// One photo per category (Coffee and Bowls show the bar, since there is no dish photo yet)
+const PHOTOS = [
+  ['img/food-galette.jpg', 'A buckwheat galette with salmon, spinach and an egg'],
+  ['img/food-burger.jpg', 'A burger with bacon, blue cheese and arugula, potato wedges on the side'],
+  ['img/place-bar-inside.jpg', 'The bar under the palm roof, with long tables set for lunch'],
+  ['img/place-bar-sea.jpg', 'Bar stools along a wooden counter facing the sea, striped umbrellas overhead'],
+  ['img/place-night-table.jpg', 'A table set at dusk, the sunset over the sea beyond the palm roof'],
+];
+
 const MENU = [
   { name: 'Crepes', items: [['Complete'], ['Goat'], ['Banana Nutella']] },
   { name: 'Burgers', items: [['Smash burger'], ['Smashed potatoes'], ['Breakfast burrito']] },
@@ -51,6 +60,8 @@ function initMenu() {
   const title = card.querySelector('h3');
   const list = card.querySelector('ul');
   const drop = document.querySelector('.tab-drop');
+  const photo = document.querySelector('[data-menu-photo]');
+  PHOTOS.forEach(([src]) => { const im = new Image(); im.src = src; });   // warm the cache so tabs swap instantly
   let flip = false;
 
   // The active tab sits in a blue drop that springs from tab to tab.
@@ -80,6 +91,15 @@ function initMenu() {
     flip = !flip;
     card.className = `card k${i} ${flip ? 'b' : 'a'}`;
     moveDrop();
+    if (photo && PHOTOS[i]) {
+      photo.classList.add('out');
+      setTimeout(() => {
+        photo.src = PHOTOS[i][0];
+        photo.alt = PHOTOS[i][1];
+        photo.onload = () => photo.classList.remove('out');
+        if (photo.complete) photo.classList.remove('out');
+      }, 220);
+    }
   }
 
   boards.forEach((b) => b.addEventListener('click', () => render(Number(b.dataset.board))));
@@ -104,6 +124,22 @@ function initTilt() {
   });
 }
 
+// ---------- Kitchen photo strip ----------
+function initKitchen() {
+  const row = document.querySelector('.kitchen-row');
+  if (!row) return;
+  document.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => {
+    const step = row.querySelector('figure')?.getBoundingClientRect().width || 300;
+    row.scrollBy({ left: Number(b.dataset.k) * (step + 20), behavior: 'smooth' });
+  }));
+  row.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      document.querySelector(`[data-k="${e.key === 'ArrowRight' ? 1 : -1}"]`)?.click();
+    }
+  });
+}
+
 // ---------- Reveal on scroll ----------
 function initReveal() {
   const items = document.querySelectorAll('.rv');
@@ -119,3 +155,4 @@ setInterval(updateStatus, 60_000);
 initMenu();
 initReveal();
 initTilt();
+initKitchen();
