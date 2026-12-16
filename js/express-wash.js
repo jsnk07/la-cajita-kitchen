@@ -1,4 +1,5 @@
 // La Cajita Express · arrival
+// (Gliding past it from another in-page link, like "How to find us", doesn't trigger it.)
 // Clicking a link to #express, or scrolling down into the section, plays the entrance's wave:
 // the open sea fills the screen, a big wave rolls in and breaks, the page settles on the
 // section under the foam, and the water washes back out to show the section (no logo).
@@ -60,7 +61,7 @@
   new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) { armed = true; return; }
-      if (armed && down && !washing && !reduce.matches && !root.classList.contains('intro-running')) wash();
+      if (armed && down && !washing && !reduce.matches && !root.classList.contains('intro-running') && !root.dataset.gliding) wash();
     });
   }, { threshold: 0.25 }).observe(target);
 })();
