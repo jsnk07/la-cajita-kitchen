@@ -185,6 +185,11 @@ function initKitchen() {
   addEventListener('load', start, { once: true });
   addEventListener('resize', () => { const w = setWidth(); row.scrollLeft = w + (row.scrollLeft % w); });
 
+  // the mouse wheel over the strip keeps scrolling the page; only sideways swipes (trackpad, shift+wheel) move the photos
+  row.addEventListener('wheel', (e) => {
+    if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation();
+  }, { passive: true });
+
   let settle = 0;
   row.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(wrap, 140); }, { passive: true });
   row.addEventListener('scrollend', wrap);

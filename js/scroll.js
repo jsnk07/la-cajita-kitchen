@@ -20,6 +20,7 @@
   new MutationObserver(hold).observe(root, { attributes: true, attributeFilter: ['class'] });
   hold();
 
+  let glideEnd;
   // in-page links glide with the same feel (the Express link has its own arrival)
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
@@ -29,7 +30,13 @@
     const el = document.querySelector(id);
     if (!el) return;
     e.preventDefault();
-    setTimeout(() => lenis.scrollTo(el, { offset: id === '#top' ? 0 : -12, duration: 1.5 }), a.closest('.panel') ? 380 : 0);
+    // mark the glide so sections it passes on the way (the Express arrival) don't hijack it
+    clearTimeout(glideEnd);
+    root.dataset.gliding = '1';
+    const done = () => { clearTimeout(glideEnd); delete root.dataset.gliding; };
+    const delay = a.closest('.panel') ? 380 : 0;
+    glideEnd = setTimeout(done, delay + 2200);
+    setTimeout(() => lenis.scrollTo(el, { offset: id === '#top' ? 0 : -12, duration: 1.5, onComplete: done }), delay);
   });
 
   // ---------- bending ----------
