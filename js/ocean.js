@@ -26,6 +26,7 @@
       #endif
       uniform vec2 u_res, u_mouse;
       uniform float u_time, u_still, u_swell;
+      uniform vec3 u_tint;
       varying vec2 v;
 
       float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -147,6 +148,7 @@
         // cinematic finish: vignette and grain
         col *= 1. - .22 * dot(v * .7, v * .7);
         col += (hash(gl_FragCoord.xy + fract(t) * 91.) - .5) * .035;
+        col *= u_tint;                            // the hour at El Zonte
         // the wave breaks over the camera: foam fills the screen
         float wash = smoothstep(.88, 1., u_swell);
         col = mix(col, vec3(1.), wash * (.75 + .25 * fbm(v * 4. + t * 3.)));
@@ -167,9 +169,15 @@
     const loc = gl.getAttribLocation(prog, 'p');
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const shore = !overlay && window.LCShore ? window.LCShore(gl) : null;
-    const still = shore && document.createElement('canvas');      // buildings, trees and stones, full sharpness, over the water
-    if (still) { still.className = 'ocean shore-still'; still.setAttribute('aria-hidden', 'true'); canvas.after(still); }
+    let ready = false;                                            // the shore's pictures are in
+    const still = !overlay && window.LCShore ? new Image() : null;  // the shore itself, over the water
+    if (still) {
+      still.className = 'shore-still'; still.alt = ''; still.decoding = 'async';
+    }
+    const shore = still && window.LCShore(gl, still, () => { ready = true; });
+    if (shore) canvas.after(still);
+    gl.useProgram(prog);
+    gl.uniform3fv(gl.getUniformLocation(prog, 'u_tint'), shore ? shore.tint : [1, 1, 1]);
     let ashore = false, fine = 1;                                 // fine: how sharp the water is drawn, eased down on slow devices
     const U = {};
     ['u_res', 'u_mouse', 'u_time', 'u_still', 'u_swell'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
@@ -183,7 +191,7 @@
       canvas.height = Math.max(1, Math.round(r.height * scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
       if (shore) {
-        if (!window.LCShore.still(still, r.width, r.height)) still.width = 0;
+        window.LCShore.place(still, r.width, r.height);
         if (ashore) shore.size(canvas.width, canvas.height, r.width / Math.max(1, r.height));
       }
       gl.useProgram(prog);
@@ -215,7 +223,7 @@
       my += (ty - my) * 0.03;
       const time = reduce ? 12 : 12 + (now - t0) / 1000;
       const entering = !arrived && document.documentElement.classList.contains('intro-running');
-      if (shore && !swell && !entering) {
+      if (shore && ready && !swell && !entering) {
         if (!ashore) { ashore = true; host.classList.add('ashore'); resize(); last = 0; }
         shore.draw(time);
         // watch the pace; if the device can't keep up, draw the water a little softer (the shore stays sharp)

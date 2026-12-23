@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/webp/hero-ola-surfers-1120.webp" imagesrcset="img/webp/hero-ola-surfers-640.webp 640w, img/webp/hero-ola-surfers-1120.webp 1120w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=202612222345">
+  <link rel="stylesheet" href="css/styles.css?v=202612230030">
   <script>
     // Play the wave intro on every page load (skippable).
     (function () {
@@ -45,17 +45,17 @@
       } catch (e) {}
     })();
   </script>
-  <script src="js/vendor/lenis.min.js?v=202612222345" defer></script>
-  <script src="js/shore.js?v=202612222345" defer></script>
-  <script src="js/ocean.js?v=202612222345" defer></script>
-  <script src="js/intro.js?v=202612222345" defer></script>
-  <script src="js/firma.js?v=202612222345" defer></script>
-  <script src="js/water.js?v=202612222345" defer></script>
-  <script src="js/nav.js?v=202612222345" defer></script>
-  <script src="js/liquid.js?v=202612222345" defer></script>
-  <script src="js/express-wash.js?v=202612222345" defer></script>
-  <script src="js/scroll.js?v=202612222345" defer></script>
-  <script src="js/main.js?v=202612222345" defer></script>
+  <script src="js/vendor/lenis.min.js?v=202612230030" defer></script>
+  <script src="js/shore.js?v=202612230030" defer></script>
+  <script src="js/ocean.js?v=202612230030" defer></script>
+  <script src="js/intro.js?v=202612230030" defer></script>
+  <script src="js/firma.js?v=202612230030" defer></script>
+  <script src="js/water.js?v=202612230030" defer></script>
+  <script src="js/nav.js?v=202612230030" defer></script>
+  <script src="js/liquid.js?v=202612230030" defer></script>
+  <script src="js/express-wash.js?v=202612230030" defer></script>
+  <script src="js/scroll.js?v=202612230030" defer></script>
+  <script src="js/main.js?v=202612230030" defer></script>
   <meta name="author" content="Juan José Barrera Montano">
   <meta name="designer" content="jsnk07">
 </head>
@@ -221,12 +221,15 @@
       </div>
     </section>
 
-    <!-- Cocomax: the "Taste the freedom" poster as the backdrop, panned top to bottom as you scroll -->
-    <section class="coco" id="cocomax" data-nav-theme="light">
+    <!-- Cocomax: the "Taste the freedom" picture, alive (water, smoke, palms, rotor), panned from the logo down to the drink as you scroll -->
+    <section class="coco" id="cocomax" data-nav-theme="dark">
       <div class="coco-stick">
-        <img class="coco-bg" src="img/cocomax-poster.jpg" srcset="img/cocomax-poster-900.jpg 900w, img/cocomax-poster.jpg 1422w" sizes="100vw"
-          width="1422" height="2048" loading="lazy" decoding="async"
-          alt="The Cocomax poster: Max lifts the edge of a wave on the beach and finds a Cocomax underneath. Taste the freedom.">
+        <div class="coco-bg">
+          <img src="img/cocomax-pool.jpg" width="1440" height="1440" loading="lazy" decoding="async"
+            alt="A Cocomax on a wooden deck by a pool, with coconuts and coffee beans. Behind it palms sway, a volcano smokes and an orange helicopter spins its rotor. Taste the freedom.">
+          <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"
+            data-src="img/cocomax-pool.mp4" data-src-small="img/cocomax-pool-900.mp4"></video>
+        </div>
         <div class="coco-info glass">
           <p class="eyebrow">At the bar</p>
           <h2>Cocomax</h2>
