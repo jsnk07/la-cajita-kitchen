@@ -69,8 +69,8 @@ Focus visible: `outline: 3px solid var(--focus); outline-offset: 4px`.
 - Foto a pantalla completa (`object-fit: cover`). Overlay: radial navy en los bordes + gradiente navy de abajo (90%) hacia arriba.
 - **Barra** (absoluta, arriba): logo animado 68px a la izquierda; nav a la derecha: `Menu`, `Cocomax`, `Find us` (en móvil solo "Find us"). Hover de nav: subrayado mostaza que crece de izquierda a derecha.
 - **Copy** (abajo, grid 8fr/3fr):
-  - H1: "Come in / from the water" (cada línea se revela subiendo desde una máscara).
-  - Sub: "Crepes, smash burgers and the Cocomax, on the sand at El Zonte."
+  - H1: "Come from the water to / La Cajita Kitchen" + ola en SVG (el nombre aparece palabra por palabra con efecto pop; la ola al final y se mece).
+  - Sub: "Where the river meets the ocean in El Zonte, El Salvador"
   - CTA: botón navy "Get directions" → `#find`; link "Pick a board, pick lunch" → `#menu`.
   - Badge de estado (derecha, pill coral, ligeramente rotado con wobble): dinámico, hora de El Salvador (UTC-6):
     - Mar–Dom 11:00–21:00 → "Open now, until 9pm"
