@@ -168,20 +168,27 @@
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const shore = !overlay && window.LCShore ? window.LCShore(gl) : null;
+    const still = shore && document.createElement('canvas');      // buildings, trees and stones, full sharpness, over the water
+    if (still) { still.className = 'ocean shore-still'; still.setAttribute('aria-hidden', 'true'); canvas.after(still); }
+    let ashore = false, fine = 1;                                 // fine: how sharp the water is drawn, eased down on slow devices
     const U = {};
     ['u_res', 'u_mouse', 'u_time', 'u_still', 'u_swell'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarse = matchMedia('(pointer: coarse)').matches;
     function resize() {
-      const r = host.getBoundingClientRect();
-      const scale = (coarse ? 0.55 : 0.6) * Math.min(devicePixelRatio || 1, 1.5);
+      const r = host.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+      const scale = ashore ? Math.min(dpr, 2) * fine : (coarse ? 0.55 : 0.6) * Math.min(dpr, 1.5);
       canvas.width = Math.max(1, Math.round(r.width * scale));
       canvas.height = Math.max(1, Math.round(r.height * scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
-      shore?.size(canvas.width, canvas.height, r.width / Math.max(1, r.height));
+      if (shore) {
+        if (!window.LCShore.still(still, r.width, r.height)) still.width = 0;
+        if (ashore) shore.size(canvas.width, canvas.height, r.width / Math.max(1, r.height));
+      }
       gl.useProgram(prog);
       gl.uniform2f(U.u_res, r.width, r.height);
+      gl.viewport(0, 0, canvas.width, canvas.height);
     }
     resize();
     let settle = 0;
@@ -198,6 +205,7 @@
     let arrived = false;     // the entrance wave has broken
     let alive = true;
 
+    let last = 0, slow = 16, seen = 0;
     const t0 = performance.now();
     function frame(now) {
       if (!alive) return;
@@ -207,7 +215,15 @@
       my += (ty - my) * 0.03;
       const time = reduce ? 12 : 12 + (now - t0) / 1000;
       const entering = !arrived && document.documentElement.classList.contains('intro-running');
-      if (shore && !swell && !entering) { shore.draw(time, mx, my); return; }
+      if (shore && !swell && !entering) {
+        if (!ashore) { ashore = true; host.classList.add('ashore'); resize(); last = 0; }
+        shore.draw(time);
+        // watch the pace; if the device can't keep up, draw the water a little softer (the shore stays sharp)
+        if (last) { slow = slow * .94 + Math.min(now - last, 100) * .06; seen += 1; }
+        last = now;
+        if (seen > 45 && slow > 24 && fine > .6) { fine *= .78; seen = 0; slow = 16; resize(); last = 0; }
+        return;
+      }
       gl.useProgram(prog);
       gl.bindBuffer(gl.ARRAY_BUFFER, seaQuad);
       gl.enableVertexAttribArray(loc);
@@ -226,6 +242,7 @@
         removeEventListener('resize', onResize);
         gl.getExtension('WEBGL_lose_context')?.loseContext();
         canvas.remove();
+        still?.remove();
       },
     };
 
