@@ -5,7 +5,7 @@
 // light and seen from the same spot, so the water runs between the very same stones.
 // It keeps El Zonte's own time: day, the golden hour round sunrise and sunset, and night with the lamps lit.
 // To look at one on purpose, add ?sky=day, ?sky=gold or ?sky=night to the address.
-// Used by ocean.js: LCShore(gl, img, onReady) -> { size(w, h, aspect), draw(time) }, LCShore.place(img, w, h).
+// Used by ocean.js: LCShore(gl, img, onReady, onFail) -> { size(w, h, aspect), draw(time) }, LCShore.place(img, w, h).
 
 (() => {
   // the picture's frame, in slopes from the eye: 1.36 to each side, from .25 above the horizon to .62 below
@@ -189,7 +189,7 @@
       gl_FragColor = vec4(col, 1.);
     }`;
 
-  window.LCShore = function LCShore(gl, img, ready) {
+  window.LCShore = function LCShore(gl, img, ready, failed = () => {}) {
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const p = gl.createProgram();
     gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 v; void main() { v = p; gl_Position = vec4(p, 0., 1.); }'));
@@ -231,7 +231,7 @@
     img.src = picture(sky);
     Promise.all([under(sky), load('img/hero/waves.webp'), load('img/hero/foam.webp'), img.decode()])
       .then(([bed, waves, foam]) => { if (gl.isContextLost()) return; upload(bed, false); upload(waves, true); upload(foam, true); light(); ready(); })
-      .catch(() => {});            // no pictures: the open sea stays
+      .catch(failed);              // no pictures: the open sea stays
 
     // a page left open follows the sun
     setInterval(() => {

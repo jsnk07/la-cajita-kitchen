@@ -169,12 +169,12 @@
     const loc = gl.getAttribLocation(prog, 'p');
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    let ready = false;                                            // the shore's pictures are in
+    let ready = false, failed = false;                            // the shore's pictures are in, or will not come
     const still = !overlay && window.LCShore ? new Image() : null;  // the shore itself, over the water
     if (still) {
       still.className = 'shore-still'; still.alt = ''; still.decoding = 'async';
     }
-    const shore = still && window.LCShore(gl, still, () => { ready = true; });
+    const shore = still && window.LCShore(gl, still, () => { ready = true; }, () => { failed = true; });
     if (shore) canvas.after(still);
     gl.useProgram(prog);
     gl.uniform3fv(gl.getUniformLocation(prog, 'u_tint'), shore ? shore.tint : [1, 1, 1]);
@@ -186,7 +186,7 @@
     const coarse = matchMedia('(pointer: coarse)').matches;
     function resize() {
       const r = host.getBoundingClientRect(), dpr = devicePixelRatio || 1;
-      const scale = ashore ? Math.min(dpr, 2) * fine : (coarse ? 0.55 : 0.6) * Math.min(dpr, 1.5);
+      const scale = ashore ? Math.min(dpr, 2) * fine * (coarse ? 0.8 : 1) : (coarse ? 0.55 : 0.6) * Math.min(dpr, 1.5);
       canvas.width = Math.max(1, Math.round(r.width * scale));
       canvas.height = Math.max(1, Math.round(r.height * scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -200,7 +200,7 @@
     }
     resize();
     let settle = 0;
-    const onResize = () => { clearTimeout(settle); settle = setTimeout(() => { if (alive) resize(); }, 160); };
+    const onResize = () => { clearTimeout(settle); settle = setTimeout(() => { if (!alive) return; resize(); paint(performance.now()); }, 160); };      // resizing wipes the canvas: draw again at once
     addEventListener('resize', onResize);
 
     let mx = 0, my = 0, tx = 0, ty = 0;
@@ -213,25 +213,48 @@
     let arrived = false;     // the entrance wave has broken
     let alive = true;
 
-    let last = 0, slow = 16, seen = 0;
+    let last = 0, slow = 16, seen = 0, landed = 0;
     const t0 = performance.now();
+    const running = () => document.documentElement.classList.contains('intro-running');
     function frame(now) {
       if (!alive) return;
       requestAnimationFrame(frame);
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden) { last = 0; return; }
       mx += (tx - mx) * 0.03;
       my += (ty - my) * 0.03;
+      paint(now);
+      if (ashore) pace(now);
+    }
+    // watch the pace once things have settled; if the device can't keep up, draw the water a little softer (the shore stays sharp)
+    function pace(now) {
+      if (now - landed < 1500) return;
+      if (last) { slow = slow * .94 + Math.min(now - last, 100) * .06; seen += 1; }
+      last = now;
+      if (seen > 45 && slow > 24 && fine > .6) { fine *= .78; seen = 0; slow = 16; resize(); paint(now); last = 0; }
+    }
+    // the pictures came after the wave had gone: melt from the open sea into the shore instead of jumping
+    function melt() {
+      const c = document.createElement('canvas');
+      c.width = canvas.width; c.height = canvas.height;
+      c.className = 'ocean sea-melt';
+      c.getContext('2d').drawImage(canvas, 0, 0);
+      still.after(c);
+      c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1100, easing: 'ease-in-out' }).onfinish = () => c.remove();
+    }
+    function paint(now) {
       const time = reduce ? 12 : 12 + (now - t0) / 1000;
-      const entering = !arrived && document.documentElement.classList.contains('intro-running');
+      const entering = !arrived && running();
       if (shore && ready && !swell && !entering) {
-        if (!ashore) { ashore = true; host.classList.add('ashore'); resize(); last = 0; }
+        if (!ashore) {
+          if (!running() && !reduce) { drawSea(time); melt(); }
+          ashore = true; landed = now; host.classList.add('ashore'); resize();
+        }
         shore.draw(time);
-        // watch the pace; if the device can't keep up, draw the water a little softer (the shore stays sharp)
-        if (last) { slow = slow * .94 + Math.min(now - last, 100) * .06; seen += 1; }
-        last = now;
-        if (seen > 45 && slow > 24 && fine > .6) { fine *= .78; seen = 0; slow = 16; resize(); last = 0; }
         return;
       }
+      drawSea(time);
+    }
+    function drawSea(time) {
       gl.useProgram(prog);
       gl.bindBuffer(gl.ARRAY_BUFFER, seaQuad);
       gl.enableVertexAttribArray(loc);
@@ -244,6 +267,7 @@
     requestAnimationFrame(frame);
 
     return {
+      settled: () => !shore || ashore || failed || !visible,      // is what the wave uncovers ready to be seen?
       setSwell: (x) => { if (swell > .5 && x <= 0) arrived = true; swell = Math.max(0, Math.min(1, x)); },
       destroy() {
         alive = false;

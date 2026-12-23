@@ -207,9 +207,17 @@
     let logoOn = false;
     let covered = false;
     let leaving = false;
+    let before = 0;
+    let waited = 0;
 
     function frame(now) {
       if (!start) start = now;
+      // hold on the white page, logo and all, until the shore behind it is drawn (never more than 5 s)
+      if (before && !leaving && !sea && seaApi?.settled && now - start >= (T.back - 0.05) * 1000 && !seaApi.settled() && waited < 5000) {
+        waited += now - before;
+        start = now - (T.back - 0.05) * 1000;
+      }
+      before = now;
       const t = (now - start) / 1000;
 
       if (seaApi) {
