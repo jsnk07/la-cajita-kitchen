@@ -66,6 +66,7 @@ Focus visible: `outline: 3px solid var(--focus); outline-offset: 4px`.
 
 ### 3.1 Hero (cinematográfico)
 - `header.hero`: `position: sticky; top: 0; height: var(--hero)`. La página siguiente sube encima con un arco.
+- Fondo en vivo (`js/shore.js`): la bocana de El Zonte vista desde el mar, con cerros, palmeras, el techo de palma a la derecha, el río que baja entre piedras y arena negra hasta las olas. La ola de entrada (`js/ocean.js`) lleva a esa vista. La foto queda como respaldo sin WebGL.
 - Foto a pantalla completa (`object-fit: cover`). Overlay: radial navy en los bordes + gradiente navy de abajo (90%) hacia arriba.
 - **Barra** (absoluta, arriba): logo animado 68px a la izquierda; nav a la derecha: `Menu`, `Cocomax`, `Find us` (en móvil solo "Find us"). Hover de nav: subrayado mostaza que crece de izquierda a derecha.
 - **Copy** (abajo, grid 8fr/3fr):

@@ -5,6 +5,7 @@
 // from a sum of sharp-crested swells, and the colour mixes deep water with the reflected sky.
 // For the entrance and La Cajita Express, setSwell(0..1) sends one big wave at the camera: it rises on
 // the horizon, rushes in (ray-marched so it can tower over the view) and its foam whites out the screen.
+// In the hero the wave carries you in: once its foam clears, the view is the shore (js/shore.js).
 
 (() => {
   function makeOcean(host, { overlay = false } = {}) {
@@ -162,9 +163,11 @@
     gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const seaQuad = gl.getParameter(gl.ARRAY_BUFFER_BINDING);
     const loc = gl.getAttribLocation(prog, 'p');
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const shore = !overlay && window.LCShore ? window.LCShore(gl) : null;
     const U = {};
     ['u_res', 'u_mouse', 'u_time', 'u_still', 'u_swell'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
 
@@ -176,10 +179,14 @@
       canvas.width = Math.max(1, Math.round(r.width * scale));
       canvas.height = Math.max(1, Math.round(r.height * scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
+      shore?.size(canvas.width, canvas.height, r.width / Math.max(1, r.height));
+      gl.useProgram(prog);
       gl.uniform2f(U.u_res, r.width, r.height);
     }
     resize();
-    addEventListener('resize', resize);
+    let settle = 0;
+    const onResize = () => { clearTimeout(settle); settle = setTimeout(() => { if (alive) resize(); }, 160); };
+    addEventListener('resize', onResize);
 
     let mx = 0, my = 0, tx = 0, ty = 0;
     addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth) * 2 - 1; ty = -((e.clientY / innerHeight) * 2 - 1); }, { passive: true });
@@ -188,6 +195,7 @@
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(host);
 
     let swell = 0;
+    let arrived = false;     // the entrance wave has broken
     let alive = true;
 
     const t0 = performance.now();
@@ -197,18 +205,25 @@
       if (!visible || document.hidden) return;
       mx += (tx - mx) * 0.03;
       my += (ty - my) * 0.03;
+      const time = reduce ? 12 : 12 + (now - t0) / 1000;
+      const entering = !arrived && document.documentElement.classList.contains('intro-running');
+      if (shore && !swell && !entering) { shore.draw(time, mx, my); return; }
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, seaQuad);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       gl.uniform2f(U.u_mouse, mx, my);
       gl.uniform1f(U.u_swell, swell);
-      gl.uniform1f(U.u_time, reduce ? 12 : 12 + (now - t0) / 1000);
+      gl.uniform1f(U.u_time, time);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     requestAnimationFrame(frame);
 
     return {
-      setSwell: (x) => { swell = Math.max(0, Math.min(1, x)); },
+      setSwell: (x) => { if (swell > .5 && x <= 0) arrived = true; swell = Math.max(0, Math.min(1, x)); },
       destroy() {
         alive = false;
-        removeEventListener('resize', resize);
+        removeEventListener('resize', onResize);
         gl.getExtension('WEBGL_lose_context')?.loseContext();
         canvas.remove();
       },

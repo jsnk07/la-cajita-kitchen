@@ -21,7 +21,8 @@ python3 -m http.server 8000
 index.html            page markup
 css/styles.css        tokens, sections, scroll-driven animation
 js/intro.js           entrance (about 2.4 s): the hero ocean sends a big wave at the camera, its foam fills the screen white, the logo draws in, the water washes back
-js/ocean.js           the hero: a live open ocean with sky, clouds and a camera that follows the cursor
+js/shore.js           the hero: the river mouth at El Zonte, palms, stones and the palm roof, with moving river and surf
+js/ocean.js           the entrance wave that carries you to the shore, and the open sea for La Cajita Express
 js/water.js           faint caustic light moving across the whole page, rippling under the cursor
 js/nav.js             header links (italic-serif hover), round menu button, side panel with a water edge
 js/scroll.js          smooth scrolling (Lenis) and content blocks that bend with scroll speed
