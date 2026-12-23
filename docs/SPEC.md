@@ -18,7 +18,9 @@ Una sola página (one-pager), en inglés, con 5 bloques: **Hero → Story → Me
 | `footer-terraza-atardecer.jpg` | Footer, foto de fondo a todo ancho | 1600×1200 | Con overlay navy |
 | `logo-animado.svg` | Header (68 px) y footer (150 px) | SVG | Incluye la animación (sol que se llena, palmera que se mece, olas). Usa `currentColor` para el trazo |
 | `extras/sunset-playa-zonte.jpg`, `extras/sunset-sol-rojo.jpg` | No se usan en la versión final | | Fotos alternas que se probaron para el hero/story |
-| `cocomax-poster.jpg` (+ `-900`) | Fondo de la sección Cocomax; se desplaza del logo hasta Max y el Cocomax al hacer scroll | 1422×2048 | Póster "Taste the freedom", sin el usuario de X de la esquina |
+| `cocomax-poster.jpg` (+ `-900`) | Ya no se usa: la reemplazó `cocomax-pool.mp4` | 1422×2048 | Póster "Taste the freedom", sin el usuario de X de la esquina |
+| `cocomax-pool.mp4` (+ `-900`, `.jpg`) | Fondo animado de la sección Cocomax: agua, humo del volcán, palmeras y hélice en movimiento; la bebida queda intacta | 1440×1440, 8 s en bucle | Hecho sobre la imagen "Taste the freedom" del volcán. El `.jpg` es el póster y lo que se ve con movimiento reducido |
+| `hero/shore-*.webp`, `hero/bed-*.webp` | Hero: la playa de día, al atardecer y de noche, según la hora real de El Zonte. Para verlas: `?sky=day`, `?sky=gold`, `?sky=night` | 3536 y 3264 px | El agua se dibuja en vivo encima (`js/shore.js`) |
 | `og-logo.jpg` | Miniatura al compartir el enlace (og:image / twitter:image) | 1200×630 | Logo azul (trazo engrosado) en disco blanco sobre el océano del hero, render a resolución completa |
 
 Recomendación de build: exportar a WebP/AVIF con `srcset` (p. ej. 640/1024/1600/2400) y `loading="lazy"` en todo menos el hero (`fetchpriority="high"`).
@@ -66,11 +68,12 @@ Focus visible: `outline: 3px solid var(--focus); outline-offset: 4px`.
 
 ### 3.1 Hero (cinematográfico)
 - `header.hero`: `position: sticky; top: 0; height: var(--hero)`. La página siguiente sube encima con un arco.
+- Fondo en vivo (`js/shore.js`): la bocana de El Zonte vista desde el mar, con cerros, palmeras, La Cajita a la derecha en su terraza de madera (segundo piso, techo de palma, sombrillas azules), el muro de piedra y los locales de la playa a la izquierda, el río que baja entre piedras y arena negra hasta las olas. La ola de entrada (`js/ocean.js`) lleva a esa vista. La foto queda como respaldo sin WebGL.
 - Foto a pantalla completa (`object-fit: cover`). Overlay: radial navy en los bordes + gradiente navy de abajo (90%) hacia arriba.
 - **Barra** (absoluta, arriba): logo animado 68px a la izquierda; nav a la derecha: `Menu`, `Cocomax`, `Find us` (en móvil solo "Find us"). Hover de nav: subrayado mostaza que crece de izquierda a derecha.
 - **Copy** (abajo, grid 8fr/3fr):
-  - H1: "Come in / from the water" (cada línea se revela subiendo desde una máscara).
-  - Sub: "Crepes, smash burgers and the Cocomax, on the sand at El Zonte."
+  - H1: "La Cajita Kitchen" (aparece letra por letra con efecto pop).
+  - Sub: "Where the river meets the ocean in El Zonte, El Salvador"
   - CTA: botón navy "Get directions" → `#find`; link "Pick a board, pick lunch" → `#menu`.
   - Badge de estado (derecha, pill coral, ligeramente rotado con wobble): dinámico, hora de El Salvador (UTC-6):
     - Mar–Dom 11:00–21:00 → "Open now, until 9pm"

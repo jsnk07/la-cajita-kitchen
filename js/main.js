@@ -108,20 +108,20 @@ function initMenu() {
   document.fonts?.ready.then(moveDrop);
 }
 
-// ---------- Cocomax poster: pans from the logo down to Max as the section scrolls ----------
+// ---------- Cocomax: the moving picture pans from the logo down to the drink as the section scrolls ----------
 function initCocoPoster() {
   const sec = document.querySelector('.coco');
   const img = sec?.querySelector('.coco-bg');
   if (!img) return;
   const portrait = matchMedia('(max-aspect-ratio: 9/10)');
-  const W = 1422, H = 2048, FOCUS_X = 0.6;
+  const W = 1440, H = 1440, FOCUS_X = 0.3;
   let queued = false, pan = 0;
   function layout() {
-    if (portrait.matches) { sec.style.height = ''; img.style.width = ''; img.style.transform = ''; sec.dataset.navTheme = 'light'; return; }
+    if (portrait.matches) { sec.style.height = ''; img.style.width = ''; img.style.transform = ''; sec.dataset.navTheme = 'dark'; sec.classList.remove('logo-first'); document.documentElement.classList.remove('over-logo'); return; }
     const vw = innerWidth, vh = innerHeight;
     const s = Math.max(vw / W, vh / H);
     img.style.width = `${W * s}px`;
-    pan = Math.max(0, Math.min(H * s - vh, 800 * s)); // stop once Max and the Cocomax are in view
+    pan = Math.max(0, H * s - vh);
     sec.style.height = `${vh + pan * 1.15}px`;
     update();
   }
@@ -134,19 +134,31 @@ function initCocoPoster() {
     const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
     const ox = -(W * s - vw) * FOCUS_X, oy = -pan * p;
     img.style.transform = `translate3d(${ox}px, ${oy}px, 0)`;
-    // what sits under the header right now: sky and sand are light, the sea is dark
+    // what sits under the header right now: the white logo disc needs dark links, the rest light ones
     const y = (44 - oy) / s;
-    const theme = y > 640 && y < 1130 ? 'dark' : 'light';
+    const theme = y > 125 && y < 560 ? 'light' : 'dark';
     sec.dataset.navTheme = theme;
     const root = document.documentElement;
+    // the logo first, on its own; the card comes in with the drink
+    sec.classList.toggle('logo-first', p < 0.6);
+    root.classList.toggle('over-logo', r.top <= 44 && r.bottom > 44 && y < 480);
     if (r.top <= 44 && r.bottom > 44 && !root.classList.contains('menu-open')) root.dataset.navTheme = theme;
   }
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', layout);
   portrait.addEventListener('change', layout);
-  img.complete ? layout() : img.addEventListener('load', layout, { once: true });
   layout();
+
+  // the film loads as the section comes near, plays only while it is on screen, and stays a still for reduced motion
+  const film = img.querySelector('video');
+  if (!film || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  film.addEventListener('timeupdate', () => { if (film.currentTime > 0) film.classList.add('on'); });
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) { film.pause(); return; }
+    if (!film.src) film.src = innerWidth * Math.min(devicePixelRatio || 1, 2) < 1000 ? film.dataset.srcSmall : film.dataset.src;
+    film.play().catch(() => {});
+  }, { rootMargin: '40% 0px' }).observe(sec);
 }
 
 // ---------- Kitchen photo strip: an endless loop ----------
