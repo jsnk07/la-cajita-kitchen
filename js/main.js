@@ -117,7 +117,7 @@ function initCocoPoster() {
   const W = 1440, H = 1440, FOCUS_X = 0.3;
   let queued = false, pan = 0;
   function layout() {
-    if (portrait.matches) { sec.style.height = ''; img.style.width = ''; img.style.transform = ''; sec.dataset.navTheme = 'dark'; return; }
+    if (portrait.matches) { sec.style.height = ''; img.style.width = ''; img.style.transform = ''; sec.dataset.navTheme = 'dark'; sec.classList.remove('logo-first'); document.documentElement.classList.remove('over-logo'); return; }
     const vw = innerWidth, vh = innerHeight;
     const s = Math.max(vw / W, vh / H);
     img.style.width = `${W * s}px`;
@@ -139,6 +139,9 @@ function initCocoPoster() {
     const theme = y > 125 && y < 560 ? 'light' : 'dark';
     sec.dataset.navTheme = theme;
     const root = document.documentElement;
+    // the logo first, on its own; the card comes in with the drink
+    sec.classList.toggle('logo-first', p < 0.6);
+    root.classList.toggle('over-logo', r.top <= 44 && r.bottom > 44 && y < 480);
     if (r.top <= 44 && r.bottom > 44 && !root.classList.contains('menu-open')) root.dataset.navTheme = theme;
   }
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
